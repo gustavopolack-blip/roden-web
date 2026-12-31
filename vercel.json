@@ -6,15 +6,21 @@
     { "src": "*.css",  "use": "@vercel/static" },
     { "src": "*.js",   "use": "@vercel/static" },
     { "src": "*.otf",  "use": "@vercel/static" },
+    { "src": "*.svg",  "use": "@vercel/static" },
+    { "src": "*.txt",  "use": "@vercel/static" },
+    { "src": "*.xml",  "use": "@vercel/static" },
+    { "src": "Geist/**",              "use": "@vercel/static" },
     { "src": "Fotos de proyectos/**", "use": "@vercel/static" },
     { "src": "Fotos Inspiración/**",  "use": "@vercel/static" },
     { "src": "Foto personal/**",      "use": "@vercel/static" },
     { "src": "Fotos taller/**",       "use": "@vercel/static" },
     { "src": "Renders/**",            "use": "@vercel/static" }
   ],
-  "routes": [
-    { "src": "/",      "dest": "/prototipo.html" },
-    { "src": "/admin", "dest": "/admin.html"     }
+  "rewrites": [
+    { "source": "/",          "destination": "/prototipo.html" },
+    { "source": "/admin",     "destination": "/admin.html" },
+    { "source": "/os",        "destination": "https://roden.vercel.app/os" },
+    { "source": "/os/:path*", "destination": "https://roden.vercel.app/os/:path*" }
   ],
   "headers": [
     {
@@ -27,13 +33,13 @@
       ]
     },
     {
-      "source": "/(.+\\.(css|js))",
+      "source": "/(.*)\\.(css|js)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     },
     {
-      "source": "/(.+\\.otf)",
+      "source": "/(.*)\\.otf",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]

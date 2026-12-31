@@ -9,13 +9,44 @@
   const WA_BASE = 'https://wa.me/5491145047893?text=';
   const WA = {
     float:      { es: 'Hola Gustavo, tengo una consulta sobre rødën.', en: 'Hi Gustavo, I have a question about rødën.' },
-    integral:   { es: 'Hola Gustavo. Estoy evaluando un proyecto integral —equipamiento completo de un departamento o casa— con rødën y me gustaría conversar.', en: "Hi Gustavo. I'm considering a full project — complete furnishing for an apartment or house — with rødën and I'd like to chat." },
+    integral:   { es: 'Hola Gustavo. Estoy evaluando un equipamiento integral —varios ambientes o la vivienda completa— con rødën y me gustaría conversar.', en: "Hi Gustavo. I'm considering a full home project — several rooms or the entire home — with rødën and I'd like to chat." },
     ambiente:   { es: 'Hola Gustavo. Estoy evaluando un ambiente completo (cocina, vestidor, biblioteca o similar) con rødën y me gustaría conversar.', en: "Hi Gustavo. I'm considering a complete room (kitchen, walk-in closet, library or similar) with rødën and I'd like to chat." },
     puntual:    { es: 'Hola Gustavo. Tengo una consulta sobre una pieza puntual con rødën y me gustaría conversar.', en: "Hi Gustavo. I have a question about a specific piece with rødën and I'd like to chat." },
     generic:    { es: 'Hola Gustavo, me gustaría conversar sobre un proyecto con rødën.', en: "Hi Gustavo, I'd like to chat about a project with rødën." },
     inspiracion:{ es: 'Hola Gustavo. Miré la página de Inspiración y me gustaría empezar un proyecto desde cero.', en: "Hi Gustavo. I browsed the Inspiration page at rødën and I'd like to start a project from scratch." },
   };
   const wa = key => WA_BASE + encodeURIComponent(WA[key][lang]);
+
+  // ── Medición (GA4) ───────────────────────────────────────────
+  // Vacío = sin medición. Completar con el ID de medición de GA4 (G-XXXXXXX).
+  const GA_ID = '';
+  if (GA_ID) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    // page_view lo manda showPage: el sitio cambia de sección sin cambiar la URL.
+    gtag('config', GA_ID, { send_page_view: false });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function track(event, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', event, params);
+  }
+
+  // Cada clic a WhatsApp es un lead. El tipo sale del mensaje precargado (claves de WA);
+  // los mensajes de un proyecto puntual no están en WA y quedan como 'proyecto'.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="wa.me"]');
+    if (!a) return;
+    const text = new URL(a.href).searchParams.get('text') || '';
+    const page = a.closest('.page');
+    track('generate_lead', {
+      lead_type: Object.keys(WA).find(k => WA[k].es === text || WA[k].en === text) || 'proyecto',
+      section: page ? page.id.replace('page-', '') : 'flotante',
+    });
+  });
 
   const T = {
     es: {
@@ -30,21 +61,23 @@
       'puntos.cta':'Ver diseños rødën →',
       'proyh.h2':'Proyectos seleccionados','proyh.intro':'Equipamientos integrales y ambientes específicos diseñados y fabricados por rødën.',
       'proyh.cta':'Ver todos los proyectos →','proyh.loading':'Cargando proyectos…','proyh.empty':'No hay proyectos publicados todavía.',
-      'sis.h2':'Sistema rødën','sis.intro':'Un método de trabajo en seis módulos para que lo que se proyecta coincida con lo que se fabrica e instala.',
-      'sis.01.h3':'Relevamiento','sis.01.p':'Diagnóstico en contexto real. Evita errores de medida y diseños mal adaptados al uso real.',
-      'sis.02.h3':'Proyecto','sis.02.p':'Diseño validado antes de fabricar. Evita cambios en obra y diferencias entre render y resultado.',
-      'sis.03.h3':'Presupuesto','sis.03.p':'Documentación técnica ejecutable. Evita interpretaciones ambiguas y errores de ejecución.',
-      'sis.04.h3':'Producción','sis.04.p':'Fabricación controlada. Evita pérdida de calidad y dilución de responsabilidad.',
-      'sis.05.h3':'Entrega','sis.05.p':'Instalación y cierre de obra. Evita terminaciones deficientes y proyectos que quedan abiertos.',
-      'sis.06.h3':'Servicio Postventa','sis.06.p':'Acompañamiento posterior a la entrega. Evita que el cliente quede solo una vez finalizado el proyecto.',
+      'sis.h2':'Sistema rødën','sis.intro':'Seis módulos, un solo responsable. Lo que se proyecta coincide con lo que se fabrica e instala.',
+      'sis.01.h3':'Relevamiento','sis.01.p':'Diagnóstico en tu casa. El proyecto arranca con medidas e información reales, no con supuestos.',
+      'sis.02.h3':'Proyecto','sis.02.p':'Diseño validado antes de fabricar. Lo que aprobás en render es lo que se fabrica.',
+      'sis.03.h3':'Presupuesto y alcance','sis.03.p':'Alcance, materiales, tiempos y valores definidos antes de fabricar.',
+      'sis.04.h3':'Documentación técnica','sis.04.p':'Planos, despieces y especificaciones para fabricar sin margen de interpretación.',
+      'sis.05.h3':'Producción','sis.05.p':'Fabricación en taller propio, bajo supervisión directa del arquitecto.',
+      'sis.06.h3':'Instalación y postventa','sis.06.p':'Instalación, cierre de obra y acompañamiento posterior a la entrega.',
       'sis.cta':'Ver el sistema completo →',
       'rev.h2':'Lo que dicen',
-      'rev.q1':'Los productos finales eran idénticos a los renders del proyecto.',
-      'rev.q2':'Tal cual lo habíamos pactado desde el comienzo.',
+      'rev.q1':'Excelente trabajo! Empezando por el producto realizado y continuando con la atención, amabilidad, educación y prolijidad en la instalación por parte de Gustavo y los muchachos de su equipo.',
+      'rev.q2':'Tuve la oportunidad de trabajar con Gustavo, como líder de todo el proyecto. Realmente el trabajo que realiza es de máxima calidad y 100% recomendable. Lo que más valoro que es un profesional que posee la capacidad para convertir una idea en un proyecto sólido.',
       'rev.q3':'Nos hicieron el mueble del living y a los dos años los llamamos para terminar nuestra cocina. Siempre entendiendo lo que queremos.',
+      'rev.q4':'Los productos finales eran idénticos a los renders del proyecto.',
       'rev.cta':'Ver todas las reseñas en Google →',
       'cta.h2':'Iniciemos un proyecto.','cta.p':'Elegí el tipo de proyecto que estás evaluando.<br>Te conectamos con el arquitecto por WhatsApp.',
-      'cta.btn1':'Iniciar un proyecto integral','cta.btn2':'Consultar por un ambiente completo','cta.btn3':'Consulta sobre un mueble puntual',
+      'cta.btn1':'Iniciar un equipamiento integral','cta.btn2':'Consultar por un ambiente completo','cta.btn3':'Consultar por una pieza puntual',
+      'cta.sub1':'Varios ambientes o la vivienda completa','cta.sub2':'Cocina, vestidor, dormitorio, living u oficina','cta.sub3':'Un mueble a medida con diseño específico',
       'footer.tagline':'Estudio taller de equipamiento integral',
       'est.h1':'Estudio','est.frase-grande':'Un arquitecto detrás de cada proyecto.',
       'est.frase-aclar':'El mismo arquitecto que releva tu casa diseña, fabrica y supervisa la instalación.',
@@ -72,26 +105,26 @@
       'proc.m02.qe.label':'Qué evita','proc.m02.qe.p':'Cambios en obra, decisiones improvisadas y diferencias entre render y resultado.',
       'proc.m02.qd.label':'Qué se define','proc.m02.qd.p':'Geometría exacta, materiales, terminaciones y resoluciones constructivas.',
       'proc.m02.val.label':'Valor','proc.m02.val.p':'Nada se fabrica sin estar completamente definido.',
-      'proc.m03.tag':'Presupuesto','proc.m03.h3':'Documentación técnica ejecutable','proc.m03.evita':'Evita interpretaciones ambiguas y errores de ejecución.',
-      'proc.m03.qh.label':'Qué se hace','proc.m03.qh.p':'Transformación del diseño en información técnica precisa para fabricación.',
-      'proc.m03.qe.label':'Qué evita','proc.m03.qe.p':'Interpretaciones ambiguas, errores de ejecución y dependencia del oficio sin control.',
-      'proc.m03.qd.label':'Qué se define','proc.m03.qd.p':'Planos técnicos, despiece y especificaciones de materiales y herrajes.',
-      'proc.m03.val.label':'Valor','proc.m03.val.p':'El proyecto deja de ser una idea y pasa a ser ejecutable sin margen de interpretación.',
-      'proc.m04.tag':'Producción','proc.m04.h3':'Fabricación controlada','proc.m04.evita':'Evita pérdida de calidad y dilución de responsabilidad.',
-      'proc.m04.qh.label':'Qué se hace','proc.m04.qh.p':'Producción del mobiliario en el taller propio, bajo supervisión directa.',
-      'proc.m04.qe.label':'Qué evita','proc.m04.qe.p':'Pérdida de calidad en producción, desvíos respecto al diseño y dilución de responsabilidad por delegación.',
-      'proc.m04.qd.label':'Qué se controla','proc.m04.qd.p':'Calidad de materiales, precisión constructiva y coherencia con el proyecto firmado.',
-      'proc.m04.val.label':'Valor','proc.m04.val.p':'Control directo de la producción, sin intermediarios entre el diseño y la fabricación.',
-      'proc.m05.tag':'Entrega','proc.m05.h3':'Instalación y cierre de obra','proc.m05.evita':'Evita terminaciones deficientes y proyectos que quedan abiertos.',
-      'proc.m05.qh.label':'Qué se hace','proc.m05.qh.p':'Instalación en obra y ajuste final en sitio.',
-      'proc.m05.qe.label':'Qué evita','proc.m05.qe.p':'Terminaciones deficientes, problemas de encastre y proyectos que quedan abiertos sin cierre formal.',
-      'proc.m05.qd.label':'Qué se garantiza','proc.m05.qd.p':'Ajuste real en el espacio, terminación acorde al diseño y cierre completo del proyecto.',
-      'proc.m05.val.label':'Valor','proc.m05.val.p':'El proyecto no se da por terminado hasta que el equipamiento funciona como fue proyectado.',
-      'proc.m06.tag':'Servicio Postventa','proc.m06.h3':'Acompañamiento posterior a la entrega','proc.m06.evita':'Evita que el cliente quede solo una vez finalizado el proyecto.',
-      'proc.m06.qh.label':'Qué se hace','proc.m06.qh.p':'Una vez entregado el proyecto, seguimos disponibles para resolver cualquier duda o necesidad que pueda surgir.',
-      'proc.m06.qe.label':'Qué evita','proc.m06.qe.p':'El abandono post entrega y la falta de respuesta ante imprevistos o consultas posteriores a la instalación.',
-      'proc.m06.qd.label':'Qué se garantiza','proc.m06.qd.p':'Acceso directo al equipo sin intermediarios, con la misma atención que durante el proyecto.',
-      'proc.m06.val.label':'Valor','proc.m06.val.p':'Tu satisfacción es nuestra prioridad.',
+      'proc.m03.tag':'Presupuesto y alcance','proc.m03.h3':'Alcance y valores definidos antes de fabricar','proc.m03.evita':'Evita sorpresas de precio y alcances ambiguos.',
+      'proc.m03.qh.label':'Qué se hace','proc.m03.qh.p':'Definición del presupuesto sobre el proyecto validado: alcance, materiales, terminaciones, etapas y condiciones de pago.',
+      'proc.m03.qe.label':'Qué evita','proc.m03.qe.p':'Sorpresas de precio, adicionales no conversados y alcances ambiguos.',
+      'proc.m03.qd.label':'Qué se define','proc.m03.qd.p':'Valor del proyecto, forma de pago, tiempos de fabricación y qué incluye exactamente el trabajo.',
+      'proc.m03.val.label':'Valor','proc.m03.val.p':'Sabés qué vas a recibir, cuánto cuesta y cuándo, antes de que se fabrique nada.',
+      'proc.m04.tag':'Documentación técnica','proc.m04.h3':'Documentación técnica ejecutable','proc.m04.evita':'Evita interpretaciones ambiguas y errores de ejecución.',
+      'proc.m04.qh.label':'Qué se hace','proc.m04.qh.p':'Transformación del diseño en información técnica precisa para fabricación.',
+      'proc.m04.qe.label':'Qué evita','proc.m04.qe.p':'Interpretaciones ambiguas, errores de ejecución y dependencia del oficio sin control.',
+      'proc.m04.qd.label':'Qué se define','proc.m04.qd.p':'Planos técnicos, despiece y especificaciones de materiales y herrajes.',
+      'proc.m04.val.label':'Valor','proc.m04.val.p':'El proyecto deja de ser una idea y pasa a ser ejecutable sin margen de interpretación.',
+      'proc.m05.tag':'Producción','proc.m05.h3':'Fabricación controlada','proc.m05.evita':'Evita pérdida de calidad y dilución de responsabilidad.',
+      'proc.m05.qh.label':'Qué se hace','proc.m05.qh.p':'Producción del mobiliario en el taller propio, bajo supervisión directa.',
+      'proc.m05.qe.label':'Qué evita','proc.m05.qe.p':'Pérdida de calidad en producción, desvíos respecto al diseño y dilución de responsabilidad por delegación.',
+      'proc.m05.qd.label':'Qué se controla','proc.m05.qd.p':'Calidad de materiales, precisión constructiva y coherencia con el proyecto firmado.',
+      'proc.m05.val.label':'Valor','proc.m05.val.p':'Control directo de la producción, sin intermediarios entre el diseño y la fabricación.',
+      'proc.m06.tag':'Instalación y postventa','proc.m06.h3':'Cierre de obra y acompañamiento posterior','proc.m06.evita':'Evita terminaciones deficientes y proyectos que quedan abiertos.',
+      'proc.m06.qh.label':'Qué se hace','proc.m06.qh.p':'Instalación en obra, ajuste final en sitio y disponibilidad posterior a la entrega para resolver cualquier consulta.',
+      'proc.m06.qe.label':'Qué evita','proc.m06.qe.p':'Terminaciones deficientes, problemas de encastre y falta de respuesta después de la instalación.',
+      'proc.m06.qd.label':'Qué se garantiza','proc.m06.qd.p':'Ajuste real en el espacio, cierre completo del proyecto y acceso directo al equipo, sin intermediarios.',
+      'proc.m06.val.label':'Valor','proc.m06.val.p':'El proyecto no se da por terminado hasta que el equipamiento funciona como fue proyectado.',
       'proc.resp.h2':'Responsabilidad unificada',
       'proc.resp.p1':'Todo el proceso —desde el relevamiento hasta la instalación— está dirigido por el mismo arquitecto.',
       'proc.resp.p2':'Esto elimina uno de los principales problemas del rubro: la fragmentación de responsabilidades.',
@@ -108,6 +141,9 @@
       'insp.cta.q':'¿No encontraste lo que buscás?','insp.cta.inv':'Empezá tu proyecto desde cero.',
       'common.cta.h2':'Iniciemos un proyecto.','common.wa.btn':'Conversemos por WhatsApp',
       'dyn.proy.cta':'Consultá por este proyecto →','dyn.insp.cta':'Empezá un proyecto similar →','dyn.loading':'Cargando…',
+      'ro.h2':'Del render a la obra','ro.intro':'Lo que aprobás en render es lo que se fabrica. La propuesta que vio el cliente junto a la obra terminada, con los ajustes que se hicieron en el camino.',
+      'ro.render':'Propuesta · render','ro.obra':'Obra terminada','ro.ambiente':'Ambiente','ro.pieza':'Pieza','ro.plazo':'Plazo de entrega','ro.anio':'Año',
+      'ro.dias':'días','ro.ajustes':'Ajustes entre propuesta y obra','ro.caso':'Caso','ro.cta':'Consultá por un proyecto así →',
     },
     en: {
       'nav.proyectos':'Projects','nav.estudio':'Studio','nav.inspiracion':'Inspiration','nav.proceso':'Process',
@@ -121,21 +157,23 @@
       'puntos.cta':'Browse rødën designs →',
       'proyh.h2':'Selected projects','proyh.intro':'Complete furnishing solutions and specific environments designed and built by rødën.',
       'proyh.cta':'View all projects →','proyh.loading':'Loading projects…','proyh.empty':'No published projects yet.',
-      'sis.h2':'rødën System','sis.intro':'A six-module work method to ensure what is designed matches what is built and installed.',
-      'sis.01.h3':'Site Survey','sis.01.p':'On-site assessment. Prevents measurement errors and designs poorly adapted to actual use.',
-      'sis.02.h3':'Design','sis.02.p':'Design validated before manufacturing. Prevents on-site changes and gaps between render and result.',
-      'sis.03.h3':'Quote','sis.03.p':'Executable technical documentation. Prevents ambiguous interpretations and execution errors.',
-      'sis.04.h3':'Production','sis.04.p':'Controlled manufacturing. Prevents quality loss and diluted responsibility.',
-      'sis.05.h3':'Delivery','sis.05.p':'Installation and project closeout. Prevents deficient finishes and unresolved projects.',
-      'sis.06.h3':'After-Sales Service','sis.06.p':'Support after delivery. Ensures clients are never left alone once the project is complete.',
+      'sis.h2':'rødën System','sis.intro':'Six modules, one person responsible. What is designed matches what is built and installed.',
+      'sis.01.h3':'Site Survey','sis.01.p':'On-site assessment at your home. The project starts with real measurements and information, not assumptions.',
+      'sis.02.h3':'Design','sis.02.p':'Design validated before manufacturing. What you approve in renders is what gets built.',
+      'sis.03.h3':'Quote & Scope','sis.03.p':'Scope, materials, timing, and pricing defined before manufacturing.',
+      'sis.04.h3':'Technical Documentation','sis.04.p':'Drawings, cut lists, and specifications to build without room for interpretation.',
+      'sis.05.h3':'Production','sis.05.p':"Manufacturing in our own workshop, under the architect's direct supervision.",
+      'sis.06.h3':'Installation & After-Sales','sis.06.p':'Installation, project closeout, and support after delivery.',
       'sis.cta':'View the full system →',
       'rev.h2':'What they say',
-      'rev.q1':'The final products were identical to the project renders.',
-      'rev.q2':'Exactly as we had agreed from the beginning.',
+      'rev.q1':"Excellent work! Starting with the finished product, and continuing with the attention, kindness, courtesy, and care in the installation by Gustavo and his team.",
+      'rev.q2':"I had the opportunity to work with Gustavo as the leader of the entire project. The work he delivers is of the highest quality and 100% recommendable. What I value most is that he's a professional with the ability to turn an idea into a solid project.",
       'rev.q3':'They built our living room cabinet and two years later we called them to finish our kitchen. Always understanding what we want.',
+      'rev.q4':'The final products were identical to the project renders.',
       'rev.cta':'View all reviews on Google →',
       'cta.h2':"Let's start a project.",'cta.p':"Choose the type of project you're considering.<br>We'll connect you with the architect on WhatsApp.",
-      'cta.btn1':'Start a full project','cta.btn2':'Inquire about a full room','cta.btn3':'Ask about a single piece',
+      'cta.btn1':'Start a full home project','cta.btn2':'Inquire about a complete room','cta.btn3':'Ask about a single piece',
+      'cta.sub1':'Several rooms or the entire home','cta.sub2':'Kitchen, walk-in closet, bedroom, living room or office','cta.sub3':'One custom piece with a specific design',
       'footer.tagline':'Custom furniture design studio and workshop',
       'est.h1':'Studio','est.frase-grande':'An architect behind every project.',
       'est.frase-aclar':'The same architect who surveys your home designs, builds, and supervises the installation.',
@@ -163,26 +201,26 @@
       'proc.m02.qe.label':'What it prevents','proc.m02.qe.p':'On-site changes, improvised decisions, and differences between render and result.',
       'proc.m02.qd.label':'What is defined','proc.m02.qd.p':'Exact geometry, materials, finishes, and construction solutions.',
       'proc.m02.val.label':'Value','proc.m02.val.p':'Nothing is manufactured without being fully defined.',
-      'proc.m03.tag':'Quote','proc.m03.h3':'Executable technical documentation','proc.m03.evita':'Prevents ambiguous interpretations and execution errors.',
-      'proc.m03.qh.label':'What we do','proc.m03.qh.p':'Converting the design into precise technical information for manufacturing.',
-      'proc.m03.qe.label':'What it prevents','proc.m03.qe.p':'Ambiguous interpretations, execution errors, and uncontrolled trade dependency.',
-      'proc.m03.qd.label':'What is defined','proc.m03.qd.p':'Technical drawings, cut lists, and material and hardware specifications.',
-      'proc.m03.val.label':'Value','proc.m03.val.p':'The project stops being an idea and becomes executable without room for interpretation.',
-      'proc.m04.tag':'Production','proc.m04.h3':'Controlled manufacturing','proc.m04.evita':'Prevents quality loss and diluted responsibility.',
-      'proc.m04.qh.label':'What we do','proc.m04.qh.p':'Furniture production in our own workshop, under direct supervision.',
-      'proc.m04.qe.label':'What it prevents','proc.m04.qe.p':'Quality loss in production, deviations from the design, and diluted responsibility through delegation.',
-      'proc.m04.qd.label':'What is controlled','proc.m04.qd.p':'Material quality, construction precision, and consistency with the signed project.',
-      'proc.m04.val.label':'Value','proc.m04.val.p':'Direct control of production, no intermediaries between design and manufacturing.',
-      'proc.m05.tag':'Delivery','proc.m05.h3':'Installation and project closeout','proc.m05.evita':'Prevents deficient finishes and unresolved projects.',
-      'proc.m05.qh.label':'What we do','proc.m05.qh.p':'On-site installation and final adjustment.',
-      'proc.m05.qe.label':'What it prevents','proc.m05.qe.p':'Deficient finishes, fitting issues, and projects left open without formal closeout.',
-      'proc.m05.qd.label':'What is guaranteed','proc.m05.qd.p':'Real fit in the space, finish consistent with the design, and complete project closeout.',
-      'proc.m05.val.label':'Value','proc.m05.val.p':'The project is not considered complete until the furnishing works as designed.',
-      'proc.m06.tag':'After-Sales Service','proc.m06.h3':'Support after delivery','proc.m06.evita':'Ensures clients are never left alone once the project is complete.',
-      'proc.m06.qh.label':'What we do','proc.m06.qh.p':'Once the project is delivered, we remain available to resolve any questions or needs that may arise.',
-      'proc.m06.qe.label':'What it prevents','proc.m06.qe.p':'Post-delivery abandonment and lack of response to unforeseen issues or post-installation queries.',
-      'proc.m06.qd.label':'What is guaranteed','proc.m06.qd.p':'Direct access to the team without intermediaries, with the same level of care as during the project.',
-      'proc.m06.val.label':'Value','proc.m06.val.p':'Your satisfaction is our priority.',
+      'proc.m03.tag':'Quote & Scope','proc.m03.h3':'Scope and pricing defined before manufacturing','proc.m03.evita':'Prevents price surprises and ambiguous scopes.',
+      'proc.m03.qh.label':'What we do','proc.m03.qh.p':'Budget definition based on the validated design: scope, materials, finishes, stages, and payment terms.',
+      'proc.m03.qe.label':'What it prevents','proc.m03.qe.p':'Price surprises, unplanned extras, and ambiguous scopes.',
+      'proc.m03.qd.label':'What is defined','proc.m03.qd.p':'Project value, payment terms, manufacturing timeline, and exactly what the work includes.',
+      'proc.m03.val.label':'Value','proc.m03.val.p':"You know what you'll receive, what it costs, and when — before anything is built.",
+      'proc.m04.tag':'Technical Documentation','proc.m04.h3':'Executable technical documentation','proc.m04.evita':'Prevents ambiguous interpretations and execution errors.',
+      'proc.m04.qh.label':'What we do','proc.m04.qh.p':'Converting the design into precise technical information for manufacturing.',
+      'proc.m04.qe.label':'What it prevents','proc.m04.qe.p':'Ambiguous interpretations, execution errors, and uncontrolled trade dependency.',
+      'proc.m04.qd.label':'What is defined','proc.m04.qd.p':'Technical drawings, cut lists, and material and hardware specifications.',
+      'proc.m04.val.label':'Value','proc.m04.val.p':'The project stops being an idea and becomes executable without room for interpretation.',
+      'proc.m05.tag':'Production','proc.m05.h3':'Controlled manufacturing','proc.m05.evita':'Prevents quality loss and diluted responsibility.',
+      'proc.m05.qh.label':'What we do','proc.m05.qh.p':'Furniture production in our own workshop, under direct supervision.',
+      'proc.m05.qe.label':'What it prevents','proc.m05.qe.p':'Quality loss in production, deviations from the design, and diluted responsibility through delegation.',
+      'proc.m05.qd.label':'What is controlled','proc.m05.qd.p':'Material quality, construction precision, and consistency with the signed project.',
+      'proc.m05.val.label':'Value','proc.m05.val.p':'Direct control of production, no intermediaries between design and manufacturing.',
+      'proc.m06.tag':'Installation & After-Sales','proc.m06.h3':'Project closeout and ongoing support','proc.m06.evita':'Prevents deficient finishes and projects left open.',
+      'proc.m06.qh.label':'What we do','proc.m06.qh.p':'On-site installation, final adjustment, and availability after delivery to resolve any questions.',
+      'proc.m06.qe.label':'What it prevents','proc.m06.qe.p':'Deficient finishes, fitting issues, and lack of response after installation.',
+      'proc.m06.qd.label':'What is guaranteed','proc.m06.qd.p':'Real fit in the space, complete project closeout, and direct access to the team, no intermediaries.',
+      'proc.m06.val.label':'Value','proc.m06.val.p':'The project is not considered complete until the furnishing works as designed.',
       'proc.resp.h2':'Unified responsibility',
       'proc.resp.p1':'The entire process — from the initial survey to installation — is led by the same architect.',
       'proc.resp.p2':"This eliminates one of the industry's main problems: fragmented responsibility.",
@@ -199,6 +237,9 @@
       'insp.cta.q':"Didn't find what you're looking for?",'insp.cta.inv':'Start your project from scratch.',
       'common.cta.h2':"Let's start a project.",'common.wa.btn':'Chat on WhatsApp',
       'dyn.proy.cta':'Ask about this project →','dyn.insp.cta':'Start a similar project →','dyn.loading':'Loading…',
+      'ro.h2':'From render to reality','ro.intro':'What you approve in the render is what gets built. The proposal the client saw next to the finished work, with the adjustments made along the way.',
+      'ro.render':'Proposal · render','ro.obra':'Finished work','ro.ambiente':'Room','ro.pieza':'Piece','ro.plazo':'Delivery time','ro.anio':'Year',
+      'ro.dias':'days','ro.ajustes':'Changes between proposal and build','ro.caso':'Case','ro.cta':'Ask about a project like this →',
     }
   };
 
@@ -247,6 +288,11 @@
       });
       set('.link-arrow[data-page="proceso"]', 'sis.cta', sisSection);
     }
+    // Del render a la obra (home y proceso)
+    document.querySelectorAll('.render-obra').forEach(roSection => {
+      set('.section-header .t-h2', 'ro.h2', roSection);
+      set('.section-header .section-intro', 'ro.intro', roSection);
+    });
     // Reviews home
     const revSection = document.querySelector('#page-home .quotes-grid')?.closest('.section');
     if (revSection) {
@@ -265,7 +311,11 @@
       const btns = ctaBlock.querySelectorAll('.btn-primary');
       const waKeys = ['integral','ambiente','puntual'];
       btns.forEach((btn, i) => {
-        if (Tr[`cta.btn${i+1}`]) { const arrow = btn.querySelector('.arrow'); btn.childNodes[0].textContent = Tr[`cta.btn${i+1}`] + ' '; if (!arrow) btn.textContent = Tr[`cta.btn${i+1}`]; }
+        const main = btn.querySelector('.btn-main');
+        const sub  = btn.querySelector('.btn-sub');
+        if (main && Tr[`cta.btn${i+1}`]) main.textContent = Tr[`cta.btn${i+1}`];
+        else if (Tr[`cta.btn${i+1}`]) { const arrow = btn.querySelector('.arrow'); btn.childNodes[0].textContent = Tr[`cta.btn${i+1}`] + ' '; if (!arrow) btn.textContent = Tr[`cta.btn${i+1}`]; }
+        if (sub && Tr[`cta.sub${i+1}`]) sub.textContent = Tr[`cta.sub${i+1}`];
         btn.href = wa(waKeys[i]);
       });
     }
@@ -340,7 +390,11 @@
       const procBtns = procCta.querySelectorAll('.btn-primary');
       const waKeys2 = ['integral','ambiente','puntual'];
       procBtns.forEach((btn, i) => {
-        if (Tr[`cta.btn${i+1}`]) { const arrow = btn.querySelector('.arrow'); btn.childNodes[0].textContent = Tr[`cta.btn${i+1}`] + ' '; }
+        const main = btn.querySelector('.btn-main');
+        const sub  = btn.querySelector('.btn-sub');
+        if (main && Tr[`cta.btn${i+1}`]) main.textContent = Tr[`cta.btn${i+1}`];
+        else if (Tr[`cta.btn${i+1}`]) { const arrow = btn.querySelector('.arrow'); btn.childNodes[0].textContent = Tr[`cta.btn${i+1}`] + ' '; }
+        if (sub && Tr[`cta.sub${i+1}`]) sub.textContent = Tr[`cta.sub${i+1}`];
         btn.href = wa(waKeys2[i]);
       });
     }
@@ -405,7 +459,8 @@
       const pid = activePage.id;
       if (pid === 'page-proyectos')   { document.getElementById('proyectos-grid').innerHTML = `<div style="grid-column:1/-1;padding:80px 0;text-align:center;color:#999;font-size:14px;letter-spacing:0.06em;">${T[lang]['dyn.loading']}</div>`; loadProyectos(); }
       if (pid === 'page-inspiracion') { document.getElementById('inspiracion-list').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-tertiary);font-size:14px;">${T[lang]['dyn.loading']}</div>`; loadInspiracion(); }
-      if (pid === 'page-home')        loadHomeProyectos();
+      if (pid === 'page-home')      { loadHomeProyectos(); loadRenderObra('home'); }
+      if (pid === 'page-proceso')     loadRenderObra('proceso');
     }
   }
 
@@ -475,6 +530,10 @@
     pages.forEach(p => p.classList.remove('active'));
     const target = document.getElementById('page-' + name);
     if (target) target.classList.add('active');
+    track('page_view', {
+      page_title: name,
+      page_location: location.origin + '/' + (name === 'home' ? '' : name),
+    });
     document.querySelectorAll('.nav-desktop .nav-link').forEach(link =>
       link.classList.toggle('active', link.dataset.page === name)
     );
@@ -488,10 +547,10 @@
     lenis.scrollTo(0, { immediate: true });
     requestAnimationFrame(() => {
       initReveals();
-      if (name === 'home')      { animateHero(); loadHomeProyectos(); }
+      if (name === 'home')      { animateHero(); loadHomeProyectos(); loadRenderObra('home'); }
       if (name === 'proyectos')   loadProyectos();
       if (name === 'inspiracion') loadInspiracion();
-      if (name === 'proceso')     initProcesoAnimations();
+      if (name === 'proceso')   { initProcesoAnimations(); loadRenderObra('proceso'); }
     });
     mobileMenu.classList.remove('open');
     hamburger.classList.remove('open');
@@ -550,6 +609,12 @@
   let slideshowTimerMobile  = null;
   const kbClasses = ['kb-1', 'kb-2', 'kb-3', 'kb-4'];
 
+  // Las fotos del hero se asignan de a una: la URL queda en data-bg hasta que toca mostrarla.
+  function paintSlide(slide) {
+    if (slide && slide.dataset.bg && !slide.style.backgroundImage)
+      slide.style.backgroundImage = `url('${slide.dataset.bg}')`;
+  }
+
   function startSlideshow(containerId) {
     const slides = [...document.querySelectorAll(`#${containerId} .hero-slide`)];
     if (slides.length < 2) return null;
@@ -562,6 +627,8 @@
       const prev = current;
       const next = (current + 1) % slides.length;
       const kbClass = kbClasses[next % kbClasses.length];
+      paintSlide(slides[next]);
+      paintSlide(slides[(next + 1) % slides.length]); // precarga la siguiente
       slides[next].classList.remove(...kbClasses);
       slides[next].style.animation = 'none';
       slides[next].offsetHeight; // force reflow
@@ -670,6 +737,107 @@
       initReveals();
       initCardSlideshows();
     });
+  }
+
+  // ── Del render a la obra (tabla render_cases), en home y proceso ──
+  // prefix = 'home' | 'proceso' → ids `${prefix}-render-obra`, `-tabs`, `-case`
+  let renderCases = [];
+  const renderCaseIdx = { home: 0, proceso: 0 };
+
+  async function loadRenderObra(prefix) {
+    const section = document.getElementById(`${prefix}-render-obra`);
+    if (!section) return;
+
+    const { data, error } = await sb
+      .from('render_cases')
+      .select('*')
+      .eq('is_published', true)
+      .order('featured_home', { ascending: false })
+      .order('created_at', { ascending: false });
+
+    renderCases = (data || []).filter(c => c.render_images?.[0] && c.obra_images?.[0]);
+    if (error || renderCases.length === 0) { section.style.display = 'none'; return; }
+
+    section.style.display = '';
+    renderCaseIdx[prefix] = Math.min(renderCaseIdx[prefix], renderCases.length - 1);
+    renderCase(prefix);
+    // La sección estaba oculta cuando se calcularon los reveals: recalcular posiciones
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }
+
+  function renderCase(prefix) {
+    const Tr    = T[lang];
+    const esc   = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+    const pick  = (c, col) => (lang === 'en' && c[col + '_en']) ? c[col + '_en'] : c[col];
+    const idx   = renderCaseIdx[prefix];
+    const c     = renderCases[idx];
+    const tabs  = document.getElementById(`${prefix}-render-obra-tabs`);
+    const box   = document.getElementById(`${prefix}-render-obra-case`);
+
+    tabs.innerHTML = renderCases.length > 1
+      ? renderCases.map((rc, i) => `<button class="ro-tab${i === idx ? ' active' : ''}" role="tab" aria-selected="${i === idx}" data-ro="${i}">${esc(pick(rc, 'title'))}</button>`).join('')
+      : '';
+    tabs.querySelectorAll('[data-ro]').forEach(btn => btn.addEventListener('click', () => {
+      renderCaseIdx[prefix] = +btn.dataset.ro;
+      renderCase(prefix);
+    }));
+
+    const title  = pick(c, 'title');
+    const ficha  = [
+      [Tr['ro.ambiente'], pick(c, 'ambiente')],
+      [Tr['ro.pieza'],    pick(c, 'pieza')],
+      [Tr['ro.plazo'],    c.plazo_dias ? `${c.plazo_dias} ${Tr['ro.dias']}` : null],
+      [Tr['ro.anio'],     c.anio],
+    ].filter(([, v]) => v);
+    const ajustes = (pick(c, 'ajustes') || '').split('\n').map(s => s.trim()).filter(Boolean);
+    const caps    = (lang === 'en' && c.pair_captions_en?.some(Boolean)) ? c.pair_captions_en : (c.pair_captions || []);
+
+    const figure = (url, label, cls, alt) => `
+      <figure class="ro-fig">
+        <div class="ro-frame ${cls}"><img src="${esc(url)}" alt="${esc(alt)}" loading="lazy"></div>
+        <figcaption class="t-label${cls.includes('obra') ? ' ro-obra' : ''}">${label}</figcaption>
+      </figure>`;
+
+    const pairs = c.render_images.map((r, i) => ({ render: r, obra: c.obra_images[i], cap: caps[i] })).filter(p => p.render && p.obra);
+    const [main, ...details] = pairs;
+
+    const waMsg = lang === 'en'
+      ? encodeURIComponent(`Hi Gustavo. I saw the case "${title}" (from render to reality) on the rødën site and I'd love to talk about a similar project.`)
+      : encodeURIComponent(`Hola Gustavo. Vi el caso "${title}" (del render a la obra) en el sitio de rødën y me gustaría conversar sobre un proyecto similar.`);
+
+    box.innerHTML = `
+      <article class="ro-case">
+        <div class="ro-head">
+          <div>
+            <div class="label-line t-label">${esc(Tr['ro.caso'])} ${String(idx + 1).padStart(2, '0')}</div>
+            <h3 class="t-h3">${esc(title)}</h3>
+          </div>
+          ${c.etapa ? `<span class="t-label">${esc(c.etapa)}</span>` : ''}
+        </div>
+        ${ficha.length ? `<dl class="ro-ficha">${ficha.map(([k, v]) => `<div><dt class="t-label">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+        ${pick(c, 'comment') ? `<p class="ro-desc t-body-m">${esc(pick(c, 'comment'))}</p>` : ''}
+        <div class="ro-main">
+          ${figure(main.render, esc(Tr['ro.render']), 'ro-render', `${title} — render`)}
+          ${figure(main.obra,   esc(Tr['ro.obra']),   'ro-obra',   `${title} — obra`)}
+        </div>
+        ${details.map(p => `
+          <div class="ro-detail">
+            ${p.cap ? `<h4>${esc(p.cap)}</h4>` : ''}
+            <div class="ro-pair">
+              ${figure(p.render, 'Render', 'ro-render', `${p.cap || title} — render`)}
+              ${figure(p.obra,   lang === 'en' ? 'Built' : 'Obra', 'ro-obra', `${p.cap || title} — obra`)}
+            </div>
+          </div>`).join('')}
+        ${ajustes.length ? `
+          <div class="ro-ajustes">
+            <div class="t-label">${esc(Tr['ro.ajustes'])}</div>
+            <ul>${ajustes.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+          </div>` : ''}
+        <a class="link-arrow" href="https://wa.me/5491145047893?text=${waMsg}" target="_blank" rel="noopener">${esc(Tr['ro.cta'])}</a>
+      </article>`;
+
+    bindCursorHover(box);
+    bindCursorHover(tabs);
   }
 
   let proyectosLoaded = false;
@@ -936,12 +1104,12 @@
 
     if (deskData && deskData.length > 0) {
       deskData.map(r => r.image_url).filter(Boolean).forEach((url, i) => {
-        if (slidesDesktop[i]) slidesDesktop[i].style.backgroundImage = `url('${url}')`;
+        if (slidesDesktop[i]) slidesDesktop[i].dataset.bg = url;
       });
     } else {
       const imgs = await getProjectImages();
       imgs.forEach((url, i) => {
-        if (slidesDesktop[i]) slidesDesktop[i].style.backgroundImage = `url('${url}')`;
+        if (slidesDesktop[i]) slidesDesktop[i].dataset.bg = url;
       });
     }
 
@@ -951,15 +1119,18 @@
 
     if (mobileData && mobileData.length > 0) {
       mobileData.map(r => r.image_url).filter(Boolean).forEach((url, i) => {
-        if (slidesMobile[i]) slidesMobile[i].style.backgroundImage = `url('${url}')`;
+        if (slidesMobile[i]) slidesMobile[i].dataset.bg = url;
       });
     } else {
       // Sin mobile configurado: usa las mismas que desktop
       slidesDesktop.forEach((dSlide, i) => {
-        if (slidesMobile[i] && dSlide.style.backgroundImage)
-          slidesMobile[i].style.backgroundImage = dSlide.style.backgroundImage;
+        if (slidesMobile[i] && dSlide.dataset.bg)
+          slidesMobile[i].dataset.bg = dSlide.dataset.bg;
       });
     }
+
+    // Solo la primera y la segunda de entrada (las ocultas por CSS no se descargan)
+    [slidesDesktop, slidesMobile].forEach(s => { paintSlide(s[0]); paintSlide(s[1]); });
   }
 
   // ── Sin uso directo — hero ya carga en init vía loadHeroImages

@@ -3,15 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>rødën — prototipo estructural</title>
+<title>rødën | Muebles a medida y equipamiento integral diseñado por un arquitecto — Buenos Aires</title>
+<meta name="description" content="Estudio taller de equipamiento integral en Buenos Aires. Cocinas, vestidores, livings y muebles a medida: relevamiento, diseño, fabricación e instalación dirigidos por el mismo arquitecto.">
+<link rel="canonical" href="https://www.rodenmobel.com/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rødën">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://www.rodenmobel.com/">
+<meta property="og:title" content="rødën | Muebles a medida y equipamiento integral diseñado por un arquitecto">
+<meta property="og:description" content="Relevamiento en tu casa, diseño desde cero, fabricación en taller propio e instalación supervisada por el mismo arquitecto. Buenos Aires.">
+<meta property="og:image" content="https://otbdtfncwgubjjxsljux.supabase.co/storage/v1/object/public/project-images/hero/1779372150477-vwi7ep3oz2n.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FurnitureStore",
+  "name": "rødën",
+  "description": "Estudio taller de equipamiento integral. Muebles a medida diseñados, fabricados e instalados por un arquitecto.",
+  "url": "https://www.rodenmobel.com/",
+  "telephone": "+5491145047893",
+  "image": "https://otbdtfncwgubjjxsljux.supabase.co/storage/v1/object/public/project-images/hero/1779372150477-vwi7ep3oz2n.png",
+  "address": { "@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR" },
+  "geo": { "@type": "GeoCoordinates", "latitude": -34.6050939, "longitude": -58.5111818 },
+  "areaServed": "Buenos Aires, Argentina",
+  "founder": { "@type": "Person", "name": "Gustavo Polack", "jobTitle": "Arquitecto" },
+  "foundingDate": "2014-01",
+  "sameAs": [
+    "https://www.instagram.com/muebles.roden/",
+    "https://www.facebook.com/muebles.roden/",
+    "https://www.google.com/maps/place/r%C3%B8d%C3%ABn/@-34.6050938,-58.5157952,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb7ca8b6a0e19:0xf64432c90e1f8f4e!8m2!3d-34.6050939!4d-58.5111818!16s%2Fg%2F11c6tlh7jh"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <link rel="stylesheet" href="/prototipo.css">
+  <link rel="stylesheet" href="prototipo.css?v=17">
 </head>
 <body>
 
@@ -101,6 +134,23 @@
     </div>
   </div>
 
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="t-h2">Proyectos seleccionados</h2>
+        <p class="section-intro t-body-l">Equipamientos integrales y ambientes específicos diseñados y fabricados por <span class="brand">rødën</span>.</p>
+      </div>
+
+      <div class="project-grid" id="home-proyectos-grid">
+        <div id="home-proyectos-loading" style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-tertiary);font-size:14px;letter-spacing:.08em;">Cargando proyectos…</div>
+      </div>
+
+      <div class="reveal" style="text-align: center;">
+        <button class="link-arrow" data-page="proyectos">Ver todos los proyectos →</button>
+      </div>
+    </div>
+  </section>
+
   <section class="section tres-puntos">
     <div class="container">
       <div class="section-header reveal">
@@ -138,66 +188,61 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <h2 class="t-h2">Proyectos seleccionados</h2>
-        <p class="section-intro t-body-l">Equipamientos integrales y ambientes específicos diseñados y fabricados por <span class="brand">rødën</span>.</p>
-      </div>
-
-      <div class="project-grid" id="home-proyectos-grid">
-        <div id="home-proyectos-loading" style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-tertiary);font-size:14px;letter-spacing:.08em;">Cargando proyectos…</div>
-      </div>
-
-      <div class="reveal" style="text-align: center;">
-        <button class="link-arrow" data-page="proyectos">Ver todos los proyectos →</button>
-      </div>
-    </div>
-  </section>
-
   <section class="section" style="background: var(--bg-elevated); border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default);">
     <div class="container">
       <div class="section-header reveal">
         <h2 class="t-h2">Sistema <span class="brand">rødën</span></h2>
-        <p class="section-intro t-body-l">Un método de trabajo en seis módulos para que lo que se proyecta coincida con lo que se fabrica e instala.</p>
+        <p class="section-intro t-body-l">Seis módulos, un solo responsable. Lo que se proyecta coincide con lo que se fabrica e instala.</p>
       </div>
 
       <div class="sistema-modules">
         <div class="sistema-module reveal">
           <span class="num">01</span>
           <h3>Relevamiento</h3>
-          <p>Diagnóstico en contexto real. Evita errores de medida y diseños mal adaptados al uso real.</p>
+          <p>Diagnóstico en tu casa. El proyecto arranca con medidas e información reales, no con supuestos.</p>
         </div>
         <div class="sistema-module reveal">
           <span class="num">02</span>
           <h3>Proyecto</h3>
-          <p>Diseño validado antes de fabricar. Evita cambios en obra y diferencias entre render y resultado.</p>
+          <p>Diseño validado antes de fabricar. Lo que aprobás en render es lo que se fabrica.</p>
         </div>
         <div class="sistema-module reveal">
           <span class="num">03</span>
-          <h3>Presupuesto</h3>
-          <p>Documentación técnica ejecutable. Evita interpretaciones ambiguas y errores de ejecución.</p>
+          <h3>Presupuesto y alcance</h3>
+          <p>Alcance, materiales, tiempos y valores definidos antes de fabricar.</p>
         </div>
         <div class="sistema-module reveal">
           <span class="num">04</span>
-          <h3>Producción</h3>
-          <p>Fabricación controlada. Evita pérdida de calidad y dilución de responsabilidad.</p>
+          <h3>Documentación técnica</h3>
+          <p>Planos, despieces y especificaciones para fabricar sin margen de interpretación.</p>
         </div>
         <div class="sistema-module reveal">
           <span class="num">05</span>
-          <h3>Entrega</h3>
-          <p>Instalación y cierre de obra. Evita terminaciones deficientes y proyectos que quedan abiertos.</p>
+          <h3>Producción</h3>
+          <p>Fabricación en taller propio, bajo supervisión directa del arquitecto.</p>
         </div>
         <div class="sistema-module reveal">
           <span class="num">06</span>
-          <h3>Servicio Postventa</h3>
-          <p>Acompañamiento posterior a la entrega. Evita que el cliente quede solo una vez finalizado el proyecto.</p>
+          <h3>Instalación y postventa</h3>
+          <p>Instalación, cierre de obra y acompañamiento posterior a la entrega.</p>
         </div>
       </div>
 
       <div class="reveal">
         <button class="link-arrow" data-page="proceso">Ver el sistema completo →</button>
       </div>
+    </div>
+  </section>
+
+  <!-- Del render a la obra: se completa desde la tabla render_cases; queda oculta si no hay casos publicados -->
+  <section class="section render-obra" id="home-render-obra" style="display:none;">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="t-h2">Del render a la obra</h2>
+        <p class="section-intro t-body-l">Lo que aprobás en render es lo que se fabrica. La propuesta que vio el cliente junto a la obra terminada, con los ajustes que se hicieron en el camino.</p>
+      </div>
+      <div class="ro-tabs" id="home-render-obra-tabs" role="tablist"></div>
+      <div id="home-render-obra-case"></div>
     </div>
   </section>
 
@@ -210,21 +255,27 @@
       <div class="quotes-grid">
         <figure class="quote-card reveal">
           <blockquote>
-            <span class="open-q">❝</span> Los productos finales eran idénticos a los renders del proyecto. <span class="close-q">❞</span>
+            <span class="open-q">❝</span> Excelente trabajo! Empezando por el producto realizado y continuando con la atención, amabilidad, educación y prolijidad en la instalación por parte de Gustavo y los muchachos de su equipo.<span class="close-q">❞</span>
           </blockquote>
-          <cite>— Gaby Leotta</cite>
+          <cite>— Marcelo Echegaray</cite>
         </figure>
         <figure class="quote-card reveal">
           <blockquote>
-            <span class="open-q">❝</span> Tal cual lo habíamos pactado desde el comienzo. <span class="close-q">❞</span>
+            <span class="open-q">❝</span> Tuve la oportunidad de trabajar con Gustavo, como líder de todo el proyecto. Realmente el trabajo que realiza es de máxima calidad y 100% recomendable. Lo que más valoro que es un profesional que posee la capacidad para convertir una idea en un proyecto sólido.<span class="close-q">❞</span>
           </blockquote>
-          <cite>— Andrea Mariana Giao</cite>
+          <cite>— Sebastián Iacucci</cite>
         </figure>
         <figure class="quote-card reveal">
           <blockquote>
             <span class="open-q">❝</span> Nos hicieron el mueble del living y a los dos años los llamamos para terminar nuestra cocina. Siempre entendiendo lo que queremos. <span class="close-q">❞</span>
           </blockquote>
           <cite>— Gladys Nuñez</cite>
+        </figure>
+        <figure class="quote-card reveal">
+          <blockquote>
+            <span class="open-q">❝</span> Los productos finales eran idénticos a los renders del proyecto. <span class="close-q">❞</span>
+          </blockquote>
+          <cite>— Gaby Leotta</cite>
         </figure>
       </div>
 
@@ -240,14 +291,14 @@
       <p class="reveal" style="margin-top: 16px;">Elegí el tipo de proyecto que estás evaluando.<br>Te conectamos con el arquitecto por WhatsApp.</p>
 
       <div class="wa-triple reveal">
-        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5491145047893?text=Hola%20Gustavo.%20Estoy%20evaluando%20un%20proyecto%20integral%20%E2%80%94equipamiento%20completo%20de%20un%20departamento%20o%20casa%E2%80%94%20con%20r%C3%B8d%C3%ABn%20y%20me%20gustar%C3%ADa%20conversar.">
-          Iniciar un proyecto integral <span class="arrow">→ WhatsApp</span>
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5491145047893?text=Hola%20Gustavo.%20Estoy%20evaluando%20un%20equipamiento%20integral%20%E2%80%94varios%20ambientes%20o%20la%20vivienda%20completa%E2%80%94%20con%20r%C3%B8d%C3%ABn%20y%20me%20gustar%C3%ADa%20conversar.">
+          <span class="btn-text"><span class="btn-main">Iniciar un equipamiento integral</span><span class="btn-sub">Varios ambientes o la vivienda completa</span></span> <span class="arrow">→ WhatsApp</span>
         </a>
         <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5491145047893?text=Hola%20Gustavo.%20Estoy%20evaluando%20un%20ambiente%20completo%20%28cocina%2C%20vestidor%2C%20biblioteca%20o%20similar%29%20con%20r%C3%B8d%C3%ABn%20y%20me%20gustar%C3%ADa%20conversar.">
-          Consultar por un ambiente completo <span class="arrow">→ WhatsApp</span>
+          <span class="btn-text"><span class="btn-main">Consultar por un ambiente completo</span><span class="btn-sub">Cocina, vestidor, dormitorio, living u oficina</span></span> <span class="arrow">→ WhatsApp</span>
         </a>
         <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5491145047893?text=Hola%20Gustavo.%20Tengo%20una%20consulta%20sobre%20una%20pieza%20puntual%20con%20r%C3%B8d%C3%ABn%20y%20me%20gustar%C3%ADa%20conversar.">
-          Consulta sobre un mueble puntual <span class="arrow">→ WhatsApp</span>
+          <span class="btn-text"><span class="btn-main">Consultar por una pieza puntual</span><span class="btn-sub">Un mueble a medida con diseño específico</span></span> <span class="arrow">→ WhatsApp</span>
         </a>
       </div>
     </div>
@@ -298,7 +349,7 @@
       <div class="section-header reveal">
         <h2 class="t-h2">El taller</h2>
       </div>
-      <div class="taller-photo has-photo reveal" style="background-image: url('Fotos%20taller/R%C3%B8d%C3%ABn%20(19).jpg');">Foto del taller — momento real</div>
+      <div class="taller-photo has-photo reveal" style="background-image: url('Fotos%20taller/R%C3%B8d%C3%ABn%20(19).webp');">Foto del taller — momento real</div>
       <p class="taller-text reveal" style="font-size: 18px; line-height: 1.55;">La fabricación está a cargo del equipo del taller, en nuestras propias instalaciones. El proceso lo dirige el arquitecto que firma el proyecto.</p>
     </div>
   </section>
@@ -421,7 +472,37 @@
         <div class="module-item">
           <div class="module-num">03</div>
           <div class="module-body">
-            <div class="module-tag">Presupuesto</div>
+            <div class="module-tag">Presupuesto y alcance</div>
+            <h3>Alcance y valores definidos antes de fabricar</h3>
+            <p class="module-evita">Evita sorpresas de precio y alcances ambiguos.</p>
+            <div class="module-detail">
+              <div class="module-detail-inner">
+                <div class="grupo">
+                  <div class="grupo-label">Qué se hace</div>
+                  <p>Definición del presupuesto sobre el proyecto validado: alcance, materiales, terminaciones, etapas y condiciones de pago.</p>
+                </div>
+                <div class="grupo">
+                  <div class="grupo-label">Qué evita</div>
+                  <p>Sorpresas de precio, adicionales no conversados y alcances ambiguos.</p>
+                </div>
+                <div class="grupo">
+                  <div class="grupo-label">Qué se define</div>
+                  <p>Valor del proyecto, forma de pago, tiempos de fabricación y qué incluye exactamente el trabajo.</p>
+                </div>
+                <div class="grupo">
+                  <div class="grupo-label">Valor</div>
+                  <p>Sabés qué vas a recibir, cuánto cuesta y cuándo, antes de que se fabrique nada.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="module-toggle">+</div>
+        </div>
+
+        <div class="module-item">
+          <div class="module-num">04</div>
+          <div class="module-body">
+            <div class="module-tag">Documentación técnica</div>
             <h3>Documentación técnica ejecutable</h3>
             <p class="module-evita">Evita interpretaciones ambiguas y errores de ejecución.</p>
             <div class="module-detail">
@@ -449,7 +530,7 @@
         </div>
 
         <div class="module-item">
-          <div class="module-num">04</div>
+          <div class="module-num">05</div>
           <div class="module-body">
             <div class="module-tag">Producción</div>
             <h3>Fabricación controlada</h3>
@@ -479,58 +560,28 @@
         </div>
 
         <div class="module-item">
-          <div class="module-num">05</div>
+          <div class="module-num">06</div>
           <div class="module-body">
-            <div class="module-tag">Entrega</div>
-            <h3>Instalación y cierre de obra</h3>
+            <div class="module-tag">Instalación y postventa</div>
+            <h3>Cierre de obra y acompañamiento posterior</h3>
             <p class="module-evita">Evita terminaciones deficientes y proyectos que quedan abiertos.</p>
             <div class="module-detail">
               <div class="module-detail-inner">
                 <div class="grupo">
                   <div class="grupo-label">Qué se hace</div>
-                  <p>Instalación en obra y ajuste final en sitio.</p>
+                  <p>Instalación en obra, ajuste final en sitio y disponibilidad posterior a la entrega para resolver cualquier consulta.</p>
                 </div>
                 <div class="grupo">
                   <div class="grupo-label">Qué evita</div>
-                  <p>Terminaciones deficientes, problemas de encastre y proyectos que quedan abiertos sin cierre formal.</p>
+                  <p>Terminaciones deficientes, problemas de encastre y falta de respuesta después de la instalación.</p>
                 </div>
                 <div class="grupo">
                   <div class="grupo-label">Qué se garantiza</div>
-                  <p>Ajuste real en el espacio, terminación acorde al diseño y cierre completo del proyecto.</p>
+                  <p>Ajuste real en el espacio, cierre completo del proyecto y acceso directo al equipo, sin intermediarios.</p>
                 </div>
                 <div class="grupo">
                   <div class="grupo-label">Valor</div>
-                  <p>El proyecto no se da por terminado hasta que el equipamiento funciona como fue proyectado.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="module-toggle">+</div>
-        </div>
-
-        <div class="module-item">
-          <div class="module-num">06</div>
-          <div class="module-body">
-            <div class="module-tag">Servicio Postventa</div>
-            <h3>Acompañamiento posterior a la entrega</h3>
-            <p class="module-evita">Evita que el cliente quede solo una vez finalizado el proyecto.</p>
-            <div class="module-detail">
-              <div class="module-detail-inner">
-                <div class="grupo">
-                  <div class="grupo-label">Qué se hace</div>
-                  <p>Una vez entregado el proyecto, seguimos disponibles para resolver cualquier duda o necesidad que pueda surgir.</p>
-                </div>
-                <div class="grupo">
-                  <div class="grupo-label">Qué evita</div>
-                  <p>El abandono post entrega y la falta de respuesta ante imprevistos o consultas posteriores a la instalación.</p>
-                </div>
-                <div class="grupo">
-                  <div class="grupo-label">Qué se garantiza</div>
-                  <p>Acceso directo al equipo sin intermediarios, con la misma atención que durante el proyecto.</p>
-                </div>
-                <div class="grupo">
-                  <div class="grupo-label">Valor</div>
-                  <div class="valor-destacado">Tu satisfacción es nuestra prioridad.</div>
+                  <div class="valor-destacado">El proyecto no se da por terminado hasta que el equipamiento funciona como fue proyectado.</div>
                 </div>
               </div>
             </div>
@@ -551,6 +602,18 @@
     </div>
   </section>
 
+  <!-- Del render a la obra: mismos casos que en la home (tabla render_cases) -->
+  <section class="section render-obra" id="proceso-render-obra" style="display:none;">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="t-h2">Del render a la obra</h2>
+        <p class="section-intro t-body-l">Lo que aprobás en render es lo que se fabrica. La propuesta que vio el cliente junto a la obra terminada, con los ajustes que se hicieron en el camino.</p>
+      </div>
+      <div class="ro-tabs" id="proceso-render-obra-tabs" role="tablist"></div>
+      <div id="proceso-render-obra-case"></div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <div class="section-header reveal">
@@ -559,16 +622,20 @@
 
       <div class="quotes-grid">
         <figure class="quote-card reveal">
-          <blockquote><span class="open-q">❝</span> Los productos finales eran idénticos a los renders del proyecto. <span class="close-q">❞</span></blockquote>
-          <cite>— Gaby Leotta</cite>
+          <blockquote><span class="open-q">❝</span> Excelente trabajo! Empezando por el producto realizado y continuando con la atención, amabilidad, educación y prolijidad en la instalación por parte de Gustavo y los muchachos de su equipo.<span class="close-q">❞</span></blockquote>
+          <cite>— Marcelo Echegaray</cite>
         </figure>
         <figure class="quote-card reveal">
-          <blockquote><span class="open-q">❝</span> Tal cual lo habíamos pactado desde el comienzo. <span class="close-q">❞</span></blockquote>
-          <cite>— Andrea Mariana Giao</cite>
+          <blockquote><span class="open-q">❝</span> Tuve la oportunidad de trabajar con Gustavo, como líder de todo el proyecto. Realmente el trabajo que realiza es de máxima calidad y 100% recomendable. Lo que más valoro que es un profesional que posee la capacidad para convertir una idea en un proyecto sólido.<span class="close-q">❞</span></blockquote>
+          <cite>— Sebastián Iacucci</cite>
         </figure>
         <figure class="quote-card reveal">
           <blockquote><span class="open-q">❝</span> Nos hicieron el mueble del living y a los dos años los llamamos para terminar nuestra cocina. Siempre entendiendo lo que queremos. <span class="close-q">❞</span></blockquote>
           <cite>— Gladys Nuñez</cite>
+        </figure>
+        <figure class="quote-card reveal">
+          <blockquote><span class="open-q">❝</span> Los productos finales eran idénticos a los renders del proyecto. <span class="close-q">❞</span></blockquote>
+          <cite>— Gaby Leotta</cite>
         </figure>
       </div>
 
@@ -612,14 +679,14 @@
       <p class="empezar-modulo reveal">Empezá por el Módulo 1 — el relevamiento — eligiendo el tipo de proyecto que estás evaluando:</p>
 
       <div class="wa-triple reveal">
-        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5491145047893?text=Hola%20Gustavo.%20Estoy%20evaluando%20un%20proyecto%20integral%20%E2%80%94equipamiento%20completo%20de%20un%20departamento%20o%20casa%E2%80%94%20con%20r%C3%B8d%C3%ABn%20y%20me%20gustar%C3%ADa%20conversar.">
-          Iniciar un proyecto integral <span class="arrow">→ WhatsApp</span>
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5491145047893?text=Hola%20Gustavo.%20Estoy%20evaluando%20un%20equipamiento%20integral%20%E2%80%94varios%20ambientes%20o%20la%20vivienda%20completa%E2%80%94%20con%20r%C3%B8d%C3%ABn%20y%20me%20gustar%C3%ADa%20conversar.">
+          <span class="btn-text"><span class="btn-main">Iniciar un equipamiento integral</span><span class="btn-sub">Varios ambientes o la vivienda completa</span></span> <span class="arrow">→ WhatsApp</span>
         </a>
         <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5491145047893?text=Hola%20Gustavo.%20Estoy%20evaluando%20un%20ambiente%20completo%20%28cocina%2C%20vestidor%2C%20biblioteca%20o%20similar%29%20con%20r%C3%B8d%C3%ABn%20y%20me%20gustar%C3%ADa%20conversar.">
-          Consultar por un ambiente completo <span class="arrow">→ WhatsApp</span>
+          <span class="btn-text"><span class="btn-main">Consultar por un ambiente completo</span><span class="btn-sub">Cocina, vestidor, dormitorio, living u oficina</span></span> <span class="arrow">→ WhatsApp</span>
         </a>
         <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5491145047893?text=Hola%20Gustavo.%20Tengo%20una%20consulta%20sobre%20una%20pieza%20puntual%20con%20r%C3%B8d%C3%ABn%20y%20me%20gustar%C3%ADa%20conversar.">
-          Consulta sobre un mueble puntual <span class="arrow">→ WhatsApp</span>
+          <span class="btn-text"><span class="btn-main">Consultar por una pieza puntual</span><span class="btn-sub">Un mueble a medida con diseño específico</span></span> <span class="arrow">→ WhatsApp</span>
         </a>
       </div>
 
@@ -676,7 +743,7 @@
         <h1>Departamento en Belgrano</h1>
       </div>
 
-      <div class="proyecto-foto-principal reveal" style="background-image: url('Fotos%20de%20proyectos/foto%201.png');"></div>
+      <div class="proyecto-foto-principal reveal" style="background-image: url('Fotos%20de%20proyectos/foto%201.webp');"></div>
 
       <div class="proyecto-narrativa">
         <div class="proyecto-narrativa-texto reveal">
@@ -701,10 +768,10 @@
       </div>
 
       <div class="proyecto-galeria">
-        <div class="galeria-item reveal" style="background-image: url('Fotos%20de%20proyectos/foto%202.png');"></div>
-        <div class="galeria-item reveal" style="background-image: url('Fotos%20de%20proyectos/foto%203.png');"></div>
-        <div class="galeria-item reveal" style="background-image: url('Fotos%20de%20proyectos/foto%204.png');"></div>
-        <div class="galeria-item reveal" style="background-image: url('Fotos%20de%20proyectos/foto%205.png');"></div>
+        <div class="galeria-item reveal" style="background-image: url('Fotos%20de%20proyectos/foto%202.webp');"></div>
+        <div class="galeria-item reveal" style="background-image: url('Fotos%20de%20proyectos/foto%203.webp');"></div>
+        <div class="galeria-item reveal" style="background-image: url('Fotos%20de%20proyectos/foto%204.webp');"></div>
+        <div class="galeria-item reveal" style="background-image: url('Fotos%20de%20proyectos/foto%205.webp');"></div>
       </div>
 
     </div>
@@ -797,7 +864,7 @@
 </footer>
 
 
-  <script src="/prototipo.js" defer></script>
+  <script src="prototipo.js?v=9" defer></script>
 
 </body>
 </html>
