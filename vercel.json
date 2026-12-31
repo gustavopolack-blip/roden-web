@@ -16,11 +16,11 @@
     { "src": "Fotos taller/**",       "use": "@vercel/static" },
     { "src": "Renders/**",            "use": "@vercel/static" }
   ],
-  "routes": [
-    { "src": "/",      "dest": "/prototipo.html" },
-    { "src": "/admin", "dest": "/admin.html"     },
-    { "src": "/os",      "dest": "https://roden.vercel.app/os" },
-    { "src": "/os/(.*)", "dest": "https://roden.vercel.app/os/$1" }
+  "rewrites": [
+    { "source": "/",          "destination": "/prototipo.html" },
+    { "source": "/admin",     "destination": "/admin.html" },
+    { "source": "/os",        "destination": "https://roden.vercel.app/os" },
+    { "source": "/os/:path*", "destination": "https://roden.vercel.app/os/:path*" }
   ],
   "headers": [
     {
