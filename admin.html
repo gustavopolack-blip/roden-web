@@ -254,6 +254,7 @@ body {
     <button class="tab-btn" data-tab="home">Home</button>
     <button class="tab-btn" data-tab="hero">Hero</button>
     <button class="tab-btn" data-tab="casos">Render → Obra</button>
+    <button type="button" class="btn" id="optimize-btn">Optimizar fotos</button>
   </div>
 
   <!-- ── LISTA ─────────────────────────────────────────────── -->
@@ -908,6 +909,7 @@ body {
     const finalImages = [];
     for (let i = 0; i < 15; i++) {
       if (slotFiles[i]) {
+        slotFiles[i] = await optimizeImage(slotFiles[i]);
         const ext  = slotFiles[i].name.split('.').pop().toLowerCase();
         const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
         const { error: upErr } = await sb.storage.from('project-images').upload(path, slotFiles[i], { cacheControl: '31536000' });
@@ -1064,7 +1066,8 @@ body {
     for (const pos of [1,2,3,4]) {
       // Subir archivos nuevos
       const newFiles = homeSlotFiles[pos] || [];
-      for (const file of newFiles) {
+      for (const original of newFiles) {
+        const file = await optimizeImage(original);
         const ext  = file.name.split('.').pop().toLowerCase();
         const path = `home-featured/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
         const { error: upErr } = await sb.storage.from('project-images').upload(path, file, { cacheControl: '31536000' });
@@ -1260,6 +1263,7 @@ body {
     const rows = [];
     for (let i = 0; i < HERO_MAX; i++) {
       if (heroMobileFiles[i]) {
+        heroMobileFiles[i] = await optimizeImage(heroMobileFiles[i], 1600);
         const ext  = heroMobileFiles[i].name.split('.').pop().toLowerCase();
         const path = `hero-mobile/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
         const { error: upErr } = await sb.storage
@@ -1312,6 +1316,7 @@ body {
     const rows = [];
     for (let i = 0; i < HERO_MAX; i++) {
       if (heroFiles[i]) {
+        heroFiles[i] = await optimizeImage(heroFiles[i]);
         const ext  = heroFiles[i].name.split('.').pop().toLowerCase();
         const path = `hero/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
         const { error: upErr } = await sb.storage
@@ -1563,7 +1568,112 @@ body {
     showCasoForm();
   }
 
+  // ── Optimización de fotos ────────────────────────────────
+  // Reduce al lado mayor `maxSide` y recomprime a WebP (JPEG si el navegador no genera WebP).
+  // Si no se puede leer o no achica, devuelve el archivo original.
+  async function optimizeImage(file, maxSide = 1920) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+    let bmp;
+    try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+    catch { return file; }
+    const scale  = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement('canvas');
+    canvas.width  = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    bmp.close();
+    const toBlob = type => new Promise(res => canvas.toBlob(res, type, 0.8));
+    let blob = await toBlob('image/webp');
+    if (!blob || blob.type !== 'image/webp') {
+      ctx.globalCompositeOperation = 'destination-over'; // fondo blanco para PNG transparentes
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      blob = await toBlob('image/jpeg');
+    }
+    if (!blob || blob.size >= file.size) return file;
+    const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+    return new File([blob], file.name.replace(/\.[^.]*$/, '') + '.' + ext, { type: blob.type });
+  }
+
+  // Recorre las fotos ya publicadas, sube una versión liviana y actualiza la referencia.
+  // Los originales no se borran: el registro descargado permite volver atrás.
+  async function optimizeExisting() {
+    const targets = [
+      ['hero_slides',        ['image_url'], 1920],
+      ['hero_slides_mobile', ['image_url'], 1600],
+      ['home_featured',      ['images'], 1920],
+      ['portfolio_projects', ['images'], 1920],
+      ['inspiration_items',  ['images'], 1920],
+      ['render_cases',       ['render_images', 'obra_images'], 1920],
+    ];
+    if (!confirm('Se van a comprimir las fotos de más de 300 KB. Los originales no se borran. ¿Continuar?')) return;
+    const done = new Map(), log = [], errors = [];
+    let saved = 0;
+
+    async function lighter(url, side) {
+      if (done.has(url)) return done.get(url);
+      let result = url;
+      if (url && url.includes('/project-images/')) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('No se pudo descargar ' + url);
+        const blob = await res.blob();
+        if (blob.size > 300 * 1024) {
+          const orig = new File([blob], url.split('/').pop(), { type: blob.type });
+          const opt  = await optimizeImage(orig, side);
+          if (opt !== orig && opt.size < orig.size * 0.8) {
+            const path = `optimized/${Date.now()}-${Math.random().toString(36).slice(2)}.${opt.name.split('.').pop()}`;
+            const { error } = await sb.storage.from('project-images').upload(path, opt, { cacheControl: '31536000' });
+            if (error) throw error;
+            result = sb.storage.from('project-images').getPublicUrl(path).data.publicUrl;
+            saved += orig.size - opt.size;
+          }
+        }
+      }
+      done.set(url, result);
+      return result;
+    }
+
+    try {
+      for (const [table, cols, side] of targets) {
+        const { data, error } = await sb.from(table).select(['id', ...cols].join(','));
+        if (error) { errors.push(`${table}: ${error.message}`); continue; }
+        for (const [n, row] of data.entries()) {
+          setLoading(true, `Optimizando ${table} ${n + 1}/${data.length}…`);
+          try {
+            const changes = {}, before = {};
+            for (const col of cols) {
+              const value = row[col];
+              if (!value) continue;
+              let next;
+              if (Array.isArray(value)) {
+                next = [];
+                for (const url of value) next.push(await lighter(url, side)); // de a una
+              } else next = await lighter(value, side);
+              if (JSON.stringify(next) !== JSON.stringify(value)) { changes[col] = next; before[col] = value; }
+            }
+            if (!Object.keys(changes).length) continue;
+            const { data: updated, error: upErr } = await sb.from(table).update(changes).eq('id', row.id).select('id');
+            if (upErr || !updated.length) throw upErr || new Error('no se actualizó la fila');
+            log.push({ table, id: row.id, before, after: changes });
+          } catch (e) { errors.push(`${table} ${row.id}: ${e.message}`); }
+        }
+      }
+    } finally { setLoading(false); }
+
+    if (log.length) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(log, null, 2)], { type: 'application/json' }));
+      a.download = `fotos-optimizadas-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+    alert(`Filas actualizadas: ${log.length}. Ahorro: ${(saved / 1048576).toFixed(1)} MB. Errores: ${errors.length}`
+      + (errors.length ? '\n' + errors.slice(0, 5).join('\n') : ''));
+  }
+  document.getElementById('optimize-btn').addEventListener('click', optimizeExisting);
+
   async function uploadImage(file) {
+    file = await optimizeImage(file);
     const ext  = file.name.split('.').pop().toLowerCase();
     const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
     const { error } = await sb.storage.from('project-images').upload(path, file, { cacheControl: '31536000' });

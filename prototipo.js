@@ -609,6 +609,12 @@
   let slideshowTimerMobile  = null;
   const kbClasses = ['kb-1', 'kb-2', 'kb-3', 'kb-4'];
 
+  // Las fotos del hero se asignan de a una: la URL queda en data-bg hasta que toca mostrarla.
+  function paintSlide(slide) {
+    if (slide && slide.dataset.bg && !slide.style.backgroundImage)
+      slide.style.backgroundImage = `url('${slide.dataset.bg}')`;
+  }
+
   function startSlideshow(containerId) {
     const slides = [...document.querySelectorAll(`#${containerId} .hero-slide`)];
     if (slides.length < 2) return null;
@@ -621,6 +627,8 @@
       const prev = current;
       const next = (current + 1) % slides.length;
       const kbClass = kbClasses[next % kbClasses.length];
+      paintSlide(slides[next]);
+      paintSlide(slides[(next + 1) % slides.length]); // precarga la siguiente
       slides[next].classList.remove(...kbClasses);
       slides[next].style.animation = 'none';
       slides[next].offsetHeight; // force reflow
@@ -1096,12 +1104,12 @@
 
     if (deskData && deskData.length > 0) {
       deskData.map(r => r.image_url).filter(Boolean).forEach((url, i) => {
-        if (slidesDesktop[i]) slidesDesktop[i].style.backgroundImage = `url('${url}')`;
+        if (slidesDesktop[i]) slidesDesktop[i].dataset.bg = url;
       });
     } else {
       const imgs = await getProjectImages();
       imgs.forEach((url, i) => {
-        if (slidesDesktop[i]) slidesDesktop[i].style.backgroundImage = `url('${url}')`;
+        if (slidesDesktop[i]) slidesDesktop[i].dataset.bg = url;
       });
     }
 
@@ -1111,15 +1119,18 @@
 
     if (mobileData && mobileData.length > 0) {
       mobileData.map(r => r.image_url).filter(Boolean).forEach((url, i) => {
-        if (slidesMobile[i]) slidesMobile[i].style.backgroundImage = `url('${url}')`;
+        if (slidesMobile[i]) slidesMobile[i].dataset.bg = url;
       });
     } else {
       // Sin mobile configurado: usa las mismas que desktop
       slidesDesktop.forEach((dSlide, i) => {
-        if (slidesMobile[i] && dSlide.style.backgroundImage)
-          slidesMobile[i].style.backgroundImage = dSlide.style.backgroundImage;
+        if (slidesMobile[i] && dSlide.dataset.bg)
+          slidesMobile[i].dataset.bg = dSlide.dataset.bg;
       });
     }
+
+    // Solo la primera y la segunda de entrada (las ocultas por CSS no se descargan)
+    [slidesDesktop, slidesMobile].forEach(s => { paintSlide(s[0]); paintSlide(s[1]); });
   }
 
   // ── Sin uso directo — hero ya carga en init vía loadHeroImages

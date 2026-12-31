@@ -6,6 +6,10 @@
     { "src": "*.css",  "use": "@vercel/static" },
     { "src": "*.js",   "use": "@vercel/static" },
     { "src": "*.otf",  "use": "@vercel/static" },
+    { "src": "*.svg",  "use": "@vercel/static" },
+    { "src": "*.txt",  "use": "@vercel/static" },
+    { "src": "*.xml",  "use": "@vercel/static" },
+    { "src": "Geist/**",              "use": "@vercel/static" },
     { "src": "Fotos de proyectos/**", "use": "@vercel/static" },
     { "src": "Fotos Inspiración/**",  "use": "@vercel/static" },
     { "src": "Foto personal/**",      "use": "@vercel/static" },
@@ -14,7 +18,9 @@
   ],
   "routes": [
     { "src": "/",      "dest": "/prototipo.html" },
-    { "src": "/admin", "dest": "/admin.html"     }
+    { "src": "/admin", "dest": "/admin.html"     },
+    { "src": "/os",      "dest": "https://roden.vercel.app/os" },
+    { "src": "/os/(.*)", "dest": "https://roden.vercel.app/os/$1" }
   ],
   "headers": [
     {
