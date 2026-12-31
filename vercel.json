@@ -20,6 +20,7 @@
     { "source": "/",          "destination": "/prototipo.html" },
     { "source": "/admin",     "destination": "/admin.html" },
     { "source": "/os",        "destination": "https://roden.vercel.app/os" },
+    { "source": "/os/",       "destination": "https://roden.vercel.app/os/" },
     { "source": "/os/:path*", "destination": "https://roden.vercel.app/os/:path*" }
   ],
   "headers": [
