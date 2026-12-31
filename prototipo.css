@@ -1,74 +1,23 @@
-/* ---------- Custom fonts (TRIAL — para evaluación, no para producción) ---------- */
+/* ---------- Custom fonts (OFL — libres para producción) ----------
+   Geist (Vercel, OFL): cuerpo — reemplaza Söhne Test.
+   Libre Franklin (OFL): display/títulos — reemplaza GT America Compressed Trial.
+   Variable fonts: un archivo cubre pesos 100-900. */
 @font-face {
-  font-family: 'Söhne';
-  src: url('TestSohne-Leicht.otf') format('opentype');
-  font-weight: 300;
+  font-family: 'Geist';
+  src: url('Geist/Geist-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Söhne';
-  src: url('TestSohne-BuchKursiv.otf') format('opentype');
-  font-weight: 400;
+  font-family: 'Geist';
+  src: url('Geist/Geist-Italic-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 100 900;
   font-style: italic;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Söhne';
-  src: url('TestSohne-HalbfettKursiv.otf') format('opentype');
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Söhne Breit';
-  src: url('TestSohneBreit-Extraleicht.otf') format('opentype');
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Söhne Breit';
-  src: url('TestSohneBreit-Kraftig.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Söhne Breit';
-  src: url('TestSohneBreit-ExtrafettKursiv.otf') format('opentype');
-  font-weight: 900;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GT America Compressed';
-  src: url('GT-America-Compressed-Ultra-Light-Trial.otf') format('opentype');
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GT America Compressed';
-  src: url('GT-America-Compressed-Thin-Trial.otf') format('opentype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GT America Compressed';
-  src: url('GT-America-Compressed-Regular-Trial.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GT America Compressed';
-  src: url('GT-America-Compressed-Bold-Trial.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Display: Archivo variable (Google Fonts CDN, eje de ancho 62-125)
+   comprimida vía font-stretch — heredera libre de GT America Compressed. */
 
 :root {
   --bg-primary: #FAFAF8;
@@ -87,7 +36,7 @@ a, button { touch-action: manipulation; } /* Elimina delay 300ms tap en Android 
 html { scroll-padding-top: 80px; }
 
 body {
-  font-family: 'Söhne', 'Inter', -apple-system, sans-serif;
+  font-family: 'Geist', 'Inter', -apple-system, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   font-size: 16px;
@@ -97,9 +46,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* ---------- Typography tokens (Söhne body + GT America Compressed display) ---------- */
+/* ---------- Typography tokens (Geist body + Manrope display + Space Grotesk hero) ---------- */
 .t-display, .t-h1, .t-h2 {
-  font-family: 'GT America Compressed', 'Söhne', 'Inter', sans-serif;
+  font-family: 'Manrope', 'Geist', 'Inter', sans-serif;
+}
+/* Hero: fuente propia — Space Grotesk, peso medio para no volverse bloque en frase larga */
+.t-display {
+  font-family: 'Space Grotesk', 'Manrope', 'Geist', sans-serif;
 }
 
 /* La marca rødën siempre se renderiza idéntica al logo del home — Inter Light, 300, letter-spacing -0.01em.
@@ -116,9 +69,9 @@ body {
   font-kerning: normal !important;
 }
 
-.t-display { font-size: 40px; line-height: 1.0; font-weight: 400; letter-spacing: -0.01em; }
-.t-h1 { font-size: 48px; line-height: 1.0; font-weight: 400; letter-spacing: -0.005em; }
-.t-h2 { font-size: 36px; line-height: 1.05; font-weight: 400; letter-spacing: 0; }
+.t-display { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.025em; }
+.t-h1 { font-size: 48px; line-height: 1.0; font-weight: 800; letter-spacing: -0.035em; }
+.t-h2 { font-size: 36px; line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; }
 .t-h3 { font-size: 22px; line-height: 1.3; font-weight: 300; letter-spacing: -0.005em; }
 .t-body-l { font-size: 17px; line-height: 1.55; font-weight: 300; }
 .t-body-m { font-size: 16px; line-height: 1.6; font-weight: 300; }
@@ -181,7 +134,7 @@ header.transparent .hamburger span { background: #FFF; }
 }
 
 .logo {
-  font-family: 'Söhne', 'Inter', sans-serif;
+  font-family: 'Geist', 'Inter', sans-serif;
   font-size: 22px;
   font-weight: 300;
   letter-spacing: -0.01em;
@@ -632,8 +585,8 @@ main.home-active { padding-top: 0; } /* hero is full-bleed in home */
 @media (min-width: 1024px) {
   .quotes-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 48px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 64px;
   }
 }
 .quote-card blockquote {
@@ -665,13 +618,18 @@ main.home-active { padding-top: 0; } /* hero is full-bleed in home */
 }
 @media (min-width: 1024px) { .wa-triple { max-width: 560px; } }
 
-.wa-triple .btn { width: 100%; justify-content: space-between; padding-right: 24px; }
+.wa-triple .btn { width: 100%; justify-content: space-between; padding-right: 24px; padding-top: 14px; padding-bottom: 14px; }
 .wa-triple .btn .arrow { color: rgba(255,255,255,0.5); white-space: nowrap; flex-shrink: 0; }
+
+/* Label principal + microcopy aclaratorio */
+.wa-triple .btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 3px; }
+.wa-triple .btn-sub { font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.55); letter-spacing: 0.02em; line-height: 1.3; }
 
 /* En mobile el arrow se oculta para evitar wrapping del texto */
 @media (max-width: 767px) {
   .wa-triple .btn { justify-content: center; }
   .wa-triple .btn .arrow { display: none; }
+  .wa-triple .btn-text { align-items: center; text-align: center; }
 }
 
 /* ---------- CTA block ---------- */
@@ -1178,13 +1136,18 @@ footer {
 }
 .footer-brand { font-size: 14px; color: var(--text-secondary); letter-spacing: 0.02em; }
 .footer-brand strong {
-  font-family: 'Söhne', 'Inter', sans-serif;
+  font-family: 'Geist', 'Inter', sans-serif;
   color: var(--text-primary);
   font-weight: 300;
   letter-spacing: -0.01em;
   font-size: 15px;
 }
 .footer-brand .sep { color: var(--text-tertiary); margin: 0 8px; }
+/* La marca y el tagline van en una sola línea — anula el display:block genérico de .footer-col strong.
+   Selector con .footer-col incluido para ganar especificidad a la regla genérica que viene después. */
+@media (min-width: 1024px) {
+  .footer-col.footer-brand strong { display: inline; margin-bottom: 0; }
+}
 .footer-col strong { color: var(--text-primary); display: block; margin-bottom: 8px; font-weight: 500; }
 .footer-col a { color: var(--text-secondary); text-decoration: none; }
 .footer-col a:hover { text-decoration: underline; }
@@ -1435,117 +1398,8 @@ body::after {
 #lb-img {
   position: relative;
   z-index: 2;
-  width: min(90vw, 1200px);
-  aspect-ratio: 4 / 3;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-/* Botón cerrar */
-#lb-close {
-  position: fixed;
-  top: 20px;
-  right: 22px;
-  width: 38px; height: 38px;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 50%;
-  color: #fff;
-  font-size: 15px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9600;
-  transition: background 200ms ease, transform 250ms ease;
-  line-height: 1;
-}
-#lb-close:hover { background: rgba(255,255,255,0.16); transform: rotate(90deg); }
-
-/* Botones nav */
-#lb-prev, #lb-next {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 42px; height: 42px;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 50%;
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9600;
-  transition: background 200ms ease;
-  line-height: 1;
-}
-#lb-prev[hidden], #lb-next[hidden] { display: none; }
-#lb-prev { left: 18px; }
-#lb-next { right: 18px; }
-#lb-prev:hover, #lb-next:hover { background: rgba(255,255,255,0.18); }
-
-/* Contador */
-#lb-counter {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: rgba(255,255,255,0.38);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  z-index: 9600;
-  font-family: inherit;
-}
-
-/* Responsive: ocultar prev/next en mobile muy pequeño */
-@media (max-width: 480px) {
-  #lb-img { width: 96vw; }
-  #lb-prev { left: 8px; }
-  #lb-next { right: 8px; }
-}
-
-/* ── Cursor zoom-in en slideshows ────────────────────────────── */
-.card-slideshow { cursor: zoom-in; }
-
-/* ── Lightbox ────────────────────────────────────────────────── */
-#lb {
-  position: fixed;
-  inset: 0;
-  z-index: 9500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#lb[hidden] { display: none; }
-
-#lb-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(8, 8, 8, 0.93);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-#lb-inner {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  will-change: clip-path;
-}
-
-#lb-img {
-  position: relative;
-  z-index: 2;
-  width: min(90vw, 1200px);
-  aspect-ratio: 4 / 3;
+  width: min(60vw, 800px);
+  aspect-ratio: 16 / 9;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1618,3 +1472,55 @@ body::after {
   #lb-prev { left: 8px; }
   #lb-next { right: 8px; }
 }
+
+/* ---------- Del render a la obra (home, tabla render_cases) ---------- */
+.render-obra { border-bottom: 1px solid var(--border-default); }
+.ro-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.ro-tabs:empty { display: none; }
+.ro-tab {
+  background: none; border: 1px solid var(--border-default); color: var(--text-secondary);
+  font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: 0.02em;
+  padding: 8px 16px; cursor: pointer; transition: border-color 150ms, color 150ms;
+}
+.ro-tab:hover { color: var(--text-primary); border-color: var(--text-primary); }
+.ro-tab.active { color: var(--bg-primary); background: var(--text-primary); border-color: var(--text-primary); }
+.ro-tab:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
+.ro-case { display: flex; flex-direction: column; gap: 32px; }
+.ro-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.ro-head .label-line { margin-bottom: 8px; }
+.ro-head h3 { font-weight: 400; }
+
+.ro-ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border-default); border-left: 1px solid var(--border-default); }
+@media (min-width: 768px) { .ro-ficha { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ro-ficha > div { padding: 14px 16px; border-right: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); min-width: 0; }
+.ro-ficha dt { margin-bottom: 4px; }
+.ro-ficha dd { font-size: 15px; font-weight: 400; }
+.ro-desc { max-width: 62ch; color: var(--text-secondary); }
+
+.ro-fig { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ro-frame { overflow: hidden; background: var(--placeholder-bg); }
+.ro-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ro-fig figcaption.ro-obra { color: var(--text-primary); }
+
+/* Par principal: render apaisado + foto de obra a la misma altura */
+.ro-main { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.ro-main .ro-render { aspect-ratio: 16 / 9; }
+.ro-main .ro-obra { aspect-ratio: 4 / 5; }
+@media (min-width: 768px) {
+  .ro-main { grid-template-columns: 1.78fr 1fr; }
+  /* La foto de obra no aporta altura: la fila la define el render */
+  .ro-main .ro-obra { aspect-ratio: auto; position: relative; min-height: 0; }
+  .ro-main .ro-obra img { position: absolute; inset: 0; }
+  .ro-main .ro-fig:last-child { display: grid; grid-template-rows: 1fr auto; }
+}
+
+/* Pares de detalle: mismo encuadre vertical lado a lado */
+.ro-detail h4 { font-size: 17px; font-weight: 400; margin-bottom: 14px; }
+.ro-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (min-width: 768px) { .ro-pair { gap: 12px; max-width: 880px; } }
+.ro-pair .ro-frame { aspect-ratio: 4 / 5; }
+
+.ro-ajustes { background: var(--bg-elevated); border: 1px solid var(--border-default); padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+.ro-ajustes ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.ro-ajustes li { max-width: 70ch; }

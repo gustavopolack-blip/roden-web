@@ -200,6 +200,19 @@ body {
 @keyframes spin { to { transform: rotate(360deg); } }
 .empty-state { padding: 64px 0; text-align: center; color: var(--text-3); }
 .empty-state p { margin-top: 8px; font-size: 14px; }
+
+/* ── RENDER → OBRA ──────────────────────────────────────────── */
+.pair-row { padding: 20px 0; border-top: 1px solid var(--border); }
+.pair-row:first-of-type { border-top: none; padding-top: 0; }
+.pair-row-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.pair-row-head strong { font-size: 13px; font-weight: 500; }
+.pair-row-head span { font-size: 12px; color: var(--text-3); }
+.pair-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; max-width: 420px; }
+.pair-slots .img-slot { aspect-ratio: 4 / 5; }
+.pair-captions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .pair-captions { grid-template-columns: 1fr; } }
+.pair-captions .field { margin-bottom: 0; }
+.field-hint { font-size: 12px; color: var(--text-3); margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -240,6 +253,7 @@ body {
     <button class="tab-btn" data-tab="inspiracion">Inspiración</button>
     <button class="tab-btn" data-tab="home">Home</button>
     <button class="tab-btn" data-tab="hero">Hero</button>
+    <button class="tab-btn" data-tab="casos">Render → Obra</button>
   </div>
 
   <!-- ── LISTA ─────────────────────────────────────────────── -->
@@ -402,6 +416,125 @@ body {
     </div>
   </div>
 
+  <!-- ── RENDER → OBRA: LISTA ─────────────────────────────────── -->
+  <div id="panel-casos" class="app-content hidden">
+    <div class="stats-row" id="casos-stats"></div>
+    <div class="actions-bar">
+      <h2>Del render a la obra</h2>
+      <button class="btn btn-primary" id="casos-new-btn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Nuevo
+      </button>
+    </div>
+    <p style="font-size:13px;color:var(--text-3);margin-bottom:24px;">Cada caso compara la propuesta en render con la obra terminada. Se muestran en la home, entre "Sistema rødën" y "Lo que dicen". El caso marcado como destacado aparece primero.</p>
+    <div id="casos-list" class="items-list"></div>
+  </div>
+
+  <!-- ── RENDER → OBRA: FORMULARIO ────────────────────────────── -->
+  <div id="panel-caso-form" class="app-content hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);">
+      <h1 id="caso-form-title" style="font-size:20px;font-weight:400;">Nuevo caso</h1>
+      <button class="btn btn-ghost" id="caso-back-btn" style="padding:8px 16px;font-size:13px;">← Volver</button>
+    </div>
+
+    <p class="form-section-label first">Obra</p>
+    <div class="form-row">
+      <div class="field">
+        <label for="c-title">Nombre de la obra *</label>
+        <input type="text" id="c-title" placeholder="Ej: Carlos Tejedor 135">
+      </div>
+      <div class="field">
+        <label for="c-title-en">Nombre EN</label>
+        <input type="text" id="c-title-en" placeholder="Si se deja vacío se usa el mismo">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="c-ambiente">Ambiente</label>
+        <input type="text" id="c-ambiente" placeholder="Ej: Living comedor">
+      </div>
+      <div class="field">
+        <label for="c-ambiente-en">Ambiente EN</label>
+        <input type="text" id="c-ambiente-en" placeholder="E.g: Living and dining room">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="c-pieza">Pieza</label>
+        <input type="text" id="c-pieza" placeholder="Ej: Mueble TV y vitrina">
+      </div>
+      <div class="field">
+        <label for="c-pieza-en">Pieza EN</label>
+        <input type="text" id="c-pieza-en" placeholder="E.g: TV unit and display cabinet">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="c-plazo">Plazo de entrega (días)</label>
+        <input type="number" id="c-plazo" min="1" max="999" placeholder="45">
+      </div>
+      <div class="field">
+        <label for="c-anio">Año</label>
+        <input type="number" id="c-anio" min="2010" max="2099" placeholder="2026">
+      </div>
+    </div>
+    <div class="field">
+      <label for="c-etapa">Etapa</label>
+      <input type="text" id="c-etapa" placeholder="Ej: Etapa 1 de 2 (opcional)">
+    </div>
+    <div class="field">
+      <label for="c-comment">Descripción</label>
+      <textarea id="c-comment" placeholder="Qué se pidió y qué se resolvió…"></textarea>
+    </div>
+    <div class="field">
+      <label for="c-comment-en">Descripción EN</label>
+      <textarea id="c-comment-en" placeholder="Brief description in English…"></textarea>
+    </div>
+
+    <p class="form-section-label">Render y obra (hasta 4 pares)</p>
+    <p style="font-size:12px;color:var(--text-3);margin-bottom:16px;">El par 1 es el principal y necesita las dos imágenes: se muestra el render completo (horizontal) junto a la foto de obra. En los pares de detalle las dos imágenes se recortan al centro en formato vertical, así que subí el render ya recortado a la zona que querés comparar. Conviene que la foto de obra esté tomada desde el mismo ángulo que el render.</p>
+    <div id="caso-pairs"></div>
+
+    <p class="form-section-label">Ajustes entre propuesta y obra</p>
+    <div class="field">
+      <label for="c-ajustes">Ajustes</label>
+      <textarea id="c-ajustes" placeholder="A pedido del cliente, la madera pasó del nogal del render a un roble claro."></textarea>
+      <p class="field-hint">Un ajuste por línea. Si no hubo cambios, dejalo vacío.</p>
+    </div>
+    <div class="field">
+      <label for="c-ajustes-en">Ajustes EN</label>
+      <textarea id="c-ajustes-en" placeholder="One change per line…"></textarea>
+    </div>
+
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-label">Destacado en la home</div>
+        <div class="toggle-desc">Se muestra primero en el bloque "Del render a la obra"</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="c-featured">
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+    <div class="toggle-row" style="margin-top:0;">
+      <div>
+        <div class="toggle-label">Publicado en el sitio</div>
+        <div class="toggle-desc">Visible para los visitantes</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="c-published" checked>
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+
+    <div id="caso-form-error" class="error-msg hidden" style="margin-top:24px;"></div>
+
+    <div class="form-footer">
+      <button class="btn btn-primary" id="caso-save-btn">Guardar</button>
+      <button class="btn btn-ghost" id="caso-cancel-btn">Cancelar</button>
+    </div>
+  </div>
+
 </div>
 
 <!-- ══ LOADING ══════════════════════════════════════════════════ -->
@@ -480,7 +613,10 @@ body {
     btn.addEventListener('click', () => {
       activeTab = btn.dataset.tab;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
-      if (activeTab === 'hero')  showHero();
+      document.getElementById('panel-casos').classList.add('hidden');
+      document.getElementById('panel-caso-form').classList.add('hidden');
+      if (activeTab === 'casos') showCasos();
+      else if (activeTab === 'hero')  showHero();
       else if (activeTab === 'home') showHome();
       else showList();
     });
@@ -1211,6 +1347,289 @@ body {
     msgEl.textContent = '✓ Hero actualizado';
     setTimeout(() => { msgEl.textContent = ''; }, 3000);
   }
+
+  /* ── Render → Obra ──────────────────────────────────────── */
+  const PAIRS_MAX = 4;
+  let casoEditingId = null;
+  // pairUrls[i] = { render: url, obra: url } · pairFiles[i] = { render: File, obra: File }
+  let pairUrls  = [];
+  let pairFiles = [];
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  function showCasos() {
+    ['panel-list','panel-form','panel-hero','panel-home','panel-caso-form'].forEach(id =>
+      document.getElementById(id).classList.add('hidden'));
+    document.getElementById('panel-casos').classList.remove('hidden');
+    renderCasosList();
+  }
+
+  function showCasoForm() {
+    document.getElementById('panel-casos').classList.add('hidden');
+    document.getElementById('panel-caso-form').classList.remove('hidden');
+  }
+
+  async function renderCasosList() {
+    setLoading(true, 'Cargando…');
+    const { data: items, error } = await sb
+      .from('render_cases')
+      .select('*')
+      .order('featured_home', { ascending: false })
+      .order('created_at', { ascending: false });
+    setLoading(false);
+
+    const container = document.getElementById('casos-list');
+    const statsRow  = document.getElementById('casos-stats');
+
+    if (error || !items) { container.innerHTML = '<p style="color:var(--red);padding:24px 0;">Error al cargar.</p>'; return; }
+
+    const total = items.length;
+    const pub   = items.filter(i => i.is_published).length;
+    statsRow.innerHTML = `
+      <div class="stat-chip"><strong>${total}</strong> casos</div>
+      <div class="stat-chip"><strong>${pub}</strong> publicados</div>
+      <div class="stat-chip"><strong>${total - pub}</strong> ocultos</div>`;
+
+    if (total === 0) {
+      container.innerHTML = `<div class="empty-state">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="2" stroke="#CCC" stroke-width="1.5"/><path d="M4 21l7-7 5 5 5-6 7 8" stroke="#CCC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p>No hay casos todavía.</p></div>`;
+      return;
+    }
+
+    container.innerHTML = items.map(item => {
+      const thumb = item.obra_images?.[0] || item.render_images?.[0] || null;
+      const pairs = Math.max(item.render_images?.length || 0, item.obra_images?.length || 0);
+      const meta  = [item.ambiente, item.anio, `${pairs} ${pairs === 1 ? 'par' : 'pares'}`, item.featured_home ? '★ Destacado' : null].filter(Boolean).join(' · ');
+      return `
+        <div class="item-row">
+          ${thumb
+            ? `<img class="item-thumb" src="${esc(thumb)}" alt="${esc(item.title)}" loading="lazy">`
+            : `<div class="item-thumb empty">Sin foto</div>`}
+          <div class="item-info">
+            <div class="item-title">${esc(item.title)}</div>
+            <div class="item-meta">${esc(meta)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="published-pill ${item.is_published ? 'on' : 'off'}"
+              data-caso-toggle="${item.id}" data-pub="${item.is_published}">
+              ${item.is_published ? '● Publicado' : '○ Oculto'}
+            </button>
+            <button class="btn-icon" data-caso-edit="${item.id}" title="Editar">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.5 2.5l2 2-8 8-2.5.5.5-2.5 8-8z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn-icon danger" data-caso-delete="${item.id}" data-title="${esc(item.title)}" title="Eliminar">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M5 4V3h6v1M6 7v5M10 7v5M4 4l1 9h6l1-9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+
+    container.querySelectorAll('[data-caso-edit]').forEach(btn =>
+      btn.addEventListener('click', () => openCasoForm(btn.dataset.casoEdit)));
+    container.querySelectorAll('[data-caso-delete]').forEach(btn =>
+      btn.addEventListener('click', () => deleteCaso(btn.dataset.casoDelete, btn.dataset.title)));
+    container.querySelectorAll('[data-caso-toggle]').forEach(btn =>
+      btn.addEventListener('click', async () => {
+        setLoading(true, 'Actualizando…');
+        await sb.from('render_cases').update({ is_published: btn.dataset.pub !== 'true' }).eq('id', btn.dataset.casoToggle);
+        setLoading(false);
+        renderCasosList();
+      }));
+  }
+
+  async function deleteCaso(id, title) {
+    if (!confirm(`¿Eliminar "${title}"?\n\nEsta acción no se puede deshacer.`)) return;
+    setLoading(true, 'Eliminando…');
+    const { data } = await sb.from('render_cases').select('render_images, obra_images').eq('id', id).single();
+    const urls  = [...(data?.render_images || []), ...(data?.obra_images || [])];
+    const paths = urls.map(u => u && u.split('/project-images/')[1]).filter(Boolean);
+    if (paths.length) await sb.storage.from('project-images').remove(paths);
+    await sb.from('render_cases').delete().eq('id', id);
+    setLoading(false);
+    renderCasosList();
+  }
+
+  function pairSlotHtml(i, kind) {
+    const label = kind === 'render' ? 'Render' : 'Obra';
+    return `
+      <div class="img-slot" id="pair-${i}-${kind}">
+        <input type="file" accept="image/jpeg,image/png,image/webp" data-pair="${i}" data-kind="${kind}">
+        <img class="img-slot-preview hidden" alt="">
+        <div class="img-slot-placeholder">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 15l4-4 3 3 3-4 4 5H3z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="6.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1.5" y="1.5" width="17" height="17" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+          ${label}
+          ${i === 0 ? '<span class="req-badge">requerida</span>' : ''}
+        </div>
+        <button type="button" class="img-slot-remove" data-pair="${i}" data-kind="${kind}">×</button>
+        <span class="img-slot-num">${label}</span>
+      </div>`;
+  }
+
+  function buildPairs() {
+    const container = document.getElementById('caso-pairs');
+    container.innerHTML = '';
+    for (let i = 0; i < PAIRS_MAX; i++) {
+      const row = document.createElement('div');
+      row.className = 'pair-row';
+      row.innerHTML = `
+        <div class="pair-row-head"><strong>Par ${i + 1}</strong><span>${i === 0 ? 'Principal' : 'Detalle · opcional'}</span></div>
+        <div class="pair-slots">${pairSlotHtml(i, 'render')}${pairSlotHtml(i, 'obra')}</div>
+        <div class="pair-captions">
+          <div class="field"><label for="c-cap-${i}">Título del par</label><input type="text" id="c-cap-${i}" placeholder="${i === 0 ? 'Ej: Vista general' : 'Ej: Vitrina con iluminación integrada'}"></div>
+          <div class="field"><label for="c-cap-en-${i}">Título EN</label><input type="text" id="c-cap-en-${i}"></div>
+        </div>`;
+      container.appendChild(row);
+    }
+    container.querySelectorAll('input[type="file"]').forEach(input =>
+      input.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const i = +input.dataset.pair, kind = input.dataset.kind;
+        pairFiles[i][kind] = file;
+        setPairUrl(i, kind, URL.createObjectURL(file));
+      }));
+    container.querySelectorAll('.img-slot-remove').forEach(btn =>
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        clearPairSlot(+btn.dataset.pair, btn.dataset.kind);
+      }));
+  }
+
+  function setPairUrl(i, kind, url) {
+    pairUrls[i][kind] = url;
+    const slot    = document.getElementById(`pair-${i}-${kind}`);
+    const preview = slot.querySelector('.img-slot-preview');
+    preview.src = url;
+    preview.classList.remove('hidden');
+    slot.classList.add('has-image');
+    slot.classList.remove('required-empty');
+  }
+
+  function clearPairSlot(i, kind) {
+    pairUrls[i][kind]  = '';
+    pairFiles[i][kind] = null;
+    const slot    = document.getElementById(`pair-${i}-${kind}`);
+    const preview = slot.querySelector('.img-slot-preview');
+    preview.src = '';
+    preview.classList.add('hidden');
+    slot.classList.remove('has-image');
+    slot.querySelector('input[type="file"]').value = '';
+  }
+
+  const CASO_FIELDS = {
+    'c-title': 'title', 'c-title-en': 'title_en',
+    'c-ambiente': 'ambiente', 'c-ambiente-en': 'ambiente_en',
+    'c-pieza': 'pieza', 'c-pieza-en': 'pieza_en',
+    'c-etapa': 'etapa',
+    'c-comment': 'comment', 'c-comment-en': 'comment_en',
+    'c-ajustes': 'ajustes', 'c-ajustes-en': 'ajustes_en',
+  };
+
+  async function openCasoForm(id) {
+    casoEditingId = id || null;
+    pairUrls  = Array.from({ length: PAIRS_MAX }, () => ({ render: '', obra: '' }));
+    pairFiles = Array.from({ length: PAIRS_MAX }, () => ({ render: null, obra: null }));
+
+    document.getElementById('caso-form-title').textContent = id ? 'Editar caso' : 'Nuevo caso';
+    Object.keys(CASO_FIELDS).forEach(f => { document.getElementById(f).value = ''; });
+    document.getElementById('c-plazo').value       = '';
+    document.getElementById('c-anio').value        = new Date().getFullYear();
+    document.getElementById('c-featured').checked  = false;
+    document.getElementById('c-published').checked = true;
+    document.getElementById('caso-form-error').classList.add('hidden');
+
+    buildPairs();
+
+    if (id) {
+      setLoading(true, 'Cargando…');
+      const { data } = await sb.from('render_cases').select('*').eq('id', id).single();
+      setLoading(false);
+      if (data) {
+        Object.entries(CASO_FIELDS).forEach(([f, col]) => { document.getElementById(f).value = data[col] || ''; });
+        document.getElementById('c-plazo').value       = data.plazo_dias || '';
+        document.getElementById('c-anio').value        = data.anio || '';
+        document.getElementById('c-featured').checked  = data.featured_home;
+        document.getElementById('c-published').checked = data.is_published;
+        for (let i = 0; i < PAIRS_MAX; i++) {
+          if (data.render_images?.[i]) setPairUrl(i, 'render', data.render_images[i]);
+          if (data.obra_images?.[i])   setPairUrl(i, 'obra',   data.obra_images[i]);
+          document.getElementById(`c-cap-${i}`).value    = data.pair_captions?.[i]    || '';
+          document.getElementById(`c-cap-en-${i}`).value = data.pair_captions_en?.[i] || '';
+        }
+      }
+    }
+
+    showCasoForm();
+  }
+
+  async function uploadImage(file) {
+    const ext  = file.name.split('.').pop().toLowerCase();
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const { error } = await sb.storage.from('project-images').upload(path, file, { cacheControl: '31536000' });
+    if (error) throw error;
+    return sb.storage.from('project-images').getPublicUrl(path).data.publicUrl;
+  }
+
+  async function saveCaso() {
+    const errEl = document.getElementById('caso-form-error');
+    errEl.classList.add('hidden');
+    const fail = msg => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+
+    const title = document.getElementById('c-title').value.trim();
+    if (!title) return fail('El nombre de la obra es obligatorio.');
+
+    const has = (i, kind) => Boolean(pairFiles[i][kind] || (pairUrls[i][kind] && pairUrls[i][kind].startsWith('http')));
+    if (!has(0, 'render') || !has(0, 'obra')) {
+      ['render', 'obra'].forEach(k => { if (!has(0, k)) document.getElementById(`pair-0-${k}`).classList.add('required-empty'); });
+      return fail('El par 1 necesita el render y la foto de obra.');
+    }
+    for (let i = 1; i < PAIRS_MAX; i++) {
+      if (has(i, 'render') !== has(i, 'obra')) return fail(`Al par ${i + 1} le falta ${has(i, 'render') ? 'la foto de obra' : 'el render'}.`);
+    }
+
+    setLoading(true, 'Subiendo imágenes…');
+    const renders = [], obras = [], caps = [], capsEn = [];
+    try {
+      for (let i = 0; i < PAIRS_MAX; i++) {
+        if (!has(i, 'render')) continue;
+        renders.push(pairFiles[i].render ? await uploadImage(pairFiles[i].render) : pairUrls[i].render);
+        obras.push(pairFiles[i].obra ? await uploadImage(pairFiles[i].obra) : pairUrls[i].obra);
+        caps.push(document.getElementById(`c-cap-${i}`).value.trim());
+        capsEn.push(document.getElementById(`c-cap-en-${i}`).value.trim());
+      }
+    } catch (e) {
+      setLoading(false);
+      return fail('Error al subir una imagen: ' + e.message);
+    }
+
+    setLoading(true, 'Guardando…');
+    const payload = {
+      render_images:    renders,
+      obra_images:      obras,
+      pair_captions:    caps,
+      pair_captions_en: capsEn,
+      plazo_dias:       parseInt(document.getElementById('c-plazo').value) || null,
+      anio:             parseInt(document.getElementById('c-anio').value) || new Date().getFullYear(),
+      featured_home:    document.getElementById('c-featured').checked,
+      is_published:     document.getElementById('c-published').checked,
+      updated_at:       new Date().toISOString(),
+    };
+    Object.entries(CASO_FIELDS).forEach(([f, col]) => { payload[col] = document.getElementById(f).value.trim() || null; });
+
+    const { error } = casoEditingId
+      ? await sb.from('render_cases').update(payload).eq('id', casoEditingId)
+      : await sb.from('render_cases').insert(payload);
+    setLoading(false);
+
+    if (error) fail('Error al guardar: ' + error.message);
+    else showCasos();
+  }
+
+  document.getElementById('casos-new-btn').addEventListener('click', () => openCasoForm(null));
+  document.getElementById('caso-save-btn').addEventListener('click', saveCaso);
+  document.getElementById('caso-back-btn').addEventListener('click', showCasos);
+  document.getElementById('caso-cancel-btn').addEventListener('click', showCasos);
 
   /* ── Init ────────────────────────────────────────────────── */
   async function init() {
